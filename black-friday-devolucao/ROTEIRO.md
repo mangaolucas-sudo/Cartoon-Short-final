@@ -10,7 +10,7 @@ Mesmo padrão dos EPs anteriores (veja `PADRAO_VIDEO.md`): gancho com conflito +
   - "na loja física isso não vale", o que quase ninguém sabe.
 
 ## Gancho (0–3 s)
-**Fala:** *"Quatrocentos reais na Black Friday… e a loja disse: não devolvemos."*
+**Fala:** *"Quatrocentos reais na Black Friday. E a loja disse: NÃO devolvemos."*
 
 **Quadro 0:**
 - Caixa de encomenda aberta com um fone dentro.
@@ -19,11 +19,18 @@ Mesmo padrão dos EPs anteriores (veja `PADRAO_VIDEO.md`): gancho com conflito +
 - **Texto no topo:** **"R$ 400 E NÃO DEVOLVE?"**
 
 ## Narração para o ElevenLabs
-Mesma voz e configuração: velocidade 1,10, estabilidade 40%, similaridade 75%, estilo 25%, sem silêncio no começo.
+**Configuração nova (foco nos primeiros 6 s):**
+- **Velocidade:** 1,15 (o máximo do ElevenLabs é 1,2; acima de 1,15 a dicção começa a embolar).
+- **Estabilidade:** 32% (mais emoção e variação de entonação).
+- **Similaridade:** 80%.
+- **Exagero de estilo:** 40% (mais energia e indignação).
+- **Speaker boost:** ligado.
+- Gere **3 versões** e escolha a de começo mais forte. Ouça só os primeiros 6 s de cada.
+- Depois eu passo o áudio pelo `acelerar.py`: corta as pausas, acelera +8% no gancho e +5% no resto, sem mudar o tom. O vídeo fica ~12% mais curto.
 
 ### TikTok (~75–80 s)
 ```
-Quatrocentos reais na Black Friday… e a loja disse: não devolvemos.
+Quatrocentos reais na Black Friday. E a loja disse: NÃO devolvemos.
 O Tiago comprou um fone pela internet. Chegou ontem. E ele se arrependeu na hora.
 Pediu pra devolver. A loja respondeu: só trocamos com defeito.
 E ainda avisou: o frete da devolução é por sua conta.
@@ -45,7 +52,7 @@ No dia seguinte, o Tiago abriu a gaveta… e pegou o fone de quatrocentos reais.
 
 ### YouTube (~40 s)
 ```
-Quatrocentos reais na Black Friday… e a loja disse: não devolvemos.
+Quatrocentos reais na Black Friday. E a loja disse: NÃO devolvemos.
 O Tiago comprou um fone pela internet, se arrependeu, e a loja falou: só com defeito. E o frete é por sua conta.
 Calma, que o Bento conta.
 Comprou pela internet? Você tem sete dias pra desistir, contados de quando chega. Sem dar motivo.

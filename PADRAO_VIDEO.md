@@ -18,7 +18,11 @@ Vale para todo Short/TikTok do canal. Os personagens estão em [`personagens/PER
 3. **Algo se mexe nos 10 primeiros quadros** (preço trocando, BIP, susto).
 4. **Pergunta aberta e promessa** respondidas só no fim.
 5. **Reganche a cada 8–10 s.**
-6. **Voz sem silêncio antes da 1ª palavra.** ElevenLabs com velocidade 1,08–1,12 e estabilidade 35–45%.
+6. **Voz rápida e com energia:**
+   - ElevenLabs: velocidade 1,15, estabilidade 32%, similaridade 80%, estilo 40%, speaker boost ligado, 3 versões (escolher a de melhor começo).
+   - Nada de reticências ("…") no gancho: ponto final seco e a palavra-chave em MAIÚSCULA.
+   - Antes de montar, rodar `acelerar.py`: tira o silêncio do começo, encurta as pausas (máx. 0,10 s nos primeiros 6 s, 0,20 s depois) e acelera a fala 8% no gancho e 5% no resto, sem mudar o tom.
+   - Conferir que o TikTok continua passando de 61 s.
 7. **Loop:** a última imagem igual ao quadro 0, sem tela final e sem fade.
 
 ## Técnico
