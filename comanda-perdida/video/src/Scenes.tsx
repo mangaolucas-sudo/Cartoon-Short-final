@@ -68,7 +68,7 @@ const hook = (f: number, t: number, a0: number, placaAt: number) => {
     <>
       <At x={330 + Math.sin((f - a0) / 4) * 60 * (1 - k)} y={land > 0 ? 1270 : y} r={land > 0 ? 78 : (f - a0) * 21}
         s={land > 0 ? 1 + 0.08 * Math.exp(-land / 3) : 1}><C.Comanda w={170} /></At>
-      {f >= placaAt && <At x={350} y={720} r={-4} s={mv(f, placaAt, 1.9, 1, 6)}><C.Placa w={540} /></At>}
+      {f >= placaAt && <At x={360} y={720} r={-4} s={mv(f, placaAt, 1.2, 1, 6)}><C.Placa w={540} /></At>}
     </>
   );
 };
@@ -205,7 +205,7 @@ export const DEFS: Record<string, Def> = {
     draw: ({f, s0}) => (
       <>
         <At x={360} y={800} r={-3}><C.Placa w={500} /></At>
-        {f >= s0 + 8 && <At x={370} y={1060} r={-10} s={mv(f, s0 + 8, 1.8, 1, 5)}><P.Stamp text="NÃO É LEI" w={480} color="#fff" /></At>}
+        {f >= s0 + 8 && <At x={370} y={1060} r={-10} s={mv(f, s0 + 8, 1.22, 1, 5)}><P.Stamp text="NÃO É LEI" w={480} color="#fff" /></At>}
       </>
     ),
   },
@@ -235,7 +235,7 @@ export const DEFS: Record<string, Def> = {
           <At x={330} y={800} s={pop(f, c.controla)} r={-3}><C.Notepad w={340} lines={['2 REFRIS', 'R$ 12,00', 'MESA 7']} /></At>
           <At x={570} y={640} s={pop(f, c.controla + 6)}><R.Check s={120} /></At>
         </>}
-        {f >= c.procon && <At x={360} y={1060} r={-10} s={mv(f, c.procon, 1.8, 1, 5)}><P.Stamp text="PROCON AUTUOU" w={540} /></At>}
+        {f >= c.procon && <At x={360} y={1060} r={-10} s={mv(f, c.procon, 1.22, 1, 5)}><P.Stamp text="PROCON AUTUOU" w={540} /></At>}
       </>
     ),
   },
@@ -247,7 +247,7 @@ export const DEFS: Record<string, Def> = {
     draw: ({f, t, s0, c}) => (
       <>
         {f < c.inden && <At x={340} y={800} s={pop(f, s0) * (1 + 0.05 * Math.sin(t * 9))}><P.Padlock size={230} /></At>}
-        {c.constr !== undefined && f >= c.constr && f < c.inden && <At x={350} y={1110} r={-8} s={mv(f, c.constr, 1.8, 1, 5)}>
+        {c.constr !== undefined && f >= c.constr && f < c.inden && <At x={350} y={1110} r={-8} s={mv(f, c.constr, 1.22, 1, 5)}>
           <P.Stamp text="CONSTRANGIMENTO" w={560} /></At>}
         {f >= c.inden && <>
           <At x={350} y={720} s={pop(f, c.inden)}><R.LawCard w={520} title="DANO MORAL" sub="INDENIZAÇÃO" color="#6b4024" /></At>
