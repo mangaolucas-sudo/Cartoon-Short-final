@@ -294,7 +294,7 @@ export const Person: React.FC<PersonProps> = (o) => {
           <path d={`M-42 ${ty + 2} Q0 ${ty + 46} 42 ${ty + 2}`} fill="none" stroke={INK} strokeWidth={7} />
           {P.apron && <path d={`M-90 ${ty + 60} H90 L96 ${ty + th - 4} H-96 Z`} fill={P.apron} stroke={INK} strokeWidth={7} strokeLinejoin="round" />}
           {P.emblem && !P.label && <circle cx={0} cy={ty + 150} r={30} fill={P.emblem} stroke={INK} strokeWidth={7} />}
-          {P.label && <text x={0} y={ty + 130} fontSize={36} fontFamily="Inter" fontWeight={900} fill={P.emblem || '#FFD34A'} textAnchor="middle"
+          {P.label && <text x={0} y={ty + 130} transform={flip ? 'scale(-1 1)' : undefined} fontSize={36} fontFamily="Inter" fontWeight={900} fill={P.emblem || '#FFD34A'} textAnchor="middle"
             textLength={190} lengthAdjust="spacingAndGlyphs">{P.label}</text>}
         </>}
         {arms}
