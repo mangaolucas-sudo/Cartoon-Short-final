@@ -3,6 +3,10 @@ import {AbsoluteFill, continueRender, delayRender, Easing, interpolate, staticFi
 import {Person, BENTO, PAULO, POSES, Pose, Face} from './Person';
 import {Backdrop} from './Scenery';
 import {DEFS, Data, Word, BgItem, Ctx, LeadCue, Expr, FPS, fr, clamp, eo, pop, mv, vis} from './Scenes';
+import {NovoStory, STORY} from './Novo';
+import {Legenda, SeloFiccao, makeGroups} from './legenda';
+
+const KEYS = {menor: '#5DFF8A', grosseiro: '#FF4D5A', procon: '#D68CFF', bento: '#FFD84D', '1990': '#FFD84D', '3290': '#FF4D5A', '990': '#FF4D5A', '10962': '#FFD84D'};
 
 const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
@@ -105,13 +109,14 @@ const poseOf = (e: Expr, t: number): {pose: Pose; face: Face; finger?: 'down' | 
   }
 };
 
-export const Video: React.FC<{data: Data}> = ({data}) => {
+export const Video: React.FC<{data: Data; mix?: boolean}> = ({data, mix = false}) => {
   const f = useCurrentFrame();
   const t = f / FPS;
   const T = data.frames / FPS;
   const [handle] = useState(() => delayRender('fontes'));
   useEffect(() => {
-    const fonts = [new FontFace('Inter', `url(${staticFile('fonts/Inter-Black.otf')})`, {weight: '900'})];
+    const fonts = [new FontFace('Inter', `url(${staticFile('fonts/Inter-Black.otf')})`, {weight: '900'}),
+      new FontFace('InterD', `url(${staticFile('fonts/InterDisplay-Black.otf')})`, {weight: '900'})];
     Promise.all(fonts.map((x) => x.load())).then((l) => { l.forEach((x) => (document as any).fonts.add(x)); continueRender(handle); });
   }, [handle]);
 
@@ -167,6 +172,21 @@ export const Video: React.FC<{data: Data}> = ({data}) => {
   const ls = (def.leadScale ? def.leadScale(ctx) : 1) * (cur.at === 0 ? 1 : interpolate(f, [cur.at, cur.at + 6], [0.96, 1], {...clamp, easing: eo}));
   const look = cur.e === 'choque' ? 0 : walk !== null ? 0 : -0.6;
 
+  const groups = React.useMemo(() => makeGroups(data.words as any), [data.words]);
+  const novaLegenda = <Legenda t={t} words={data.words as any} groups={groups} keys={KEYS} />;
+  if (mix && STORY.has(sc.id)) {
+    return (
+      <AbsoluteFill style={{background: '#2A1206', overflow: 'hidden'}}>
+        <AbsoluteFill style={{transform: `translate(${sx}px, ${sy}px)`}}><NovoStory x={ctx} /></AbsoluteFill>
+        {data.name === 'youtube' && f >= data.frames - 90 && (
+          <div style={{position: 'absolute', left: 0, right: 120, top: 1480, display: 'flex', justifyContent: 'center', transform: `scale(${pop(f, data.frames - 90)})`}}>
+            <div style={{background: 'rgba(20,8,2,0.85)', color: '#fff', font: '900 29px Inter', padding: '12px 22px', whiteSpace: 'nowrap', borderRadius: 40, border: '4px solid #FFE11A'}}>
+              Todo dia uma história real de dinheiro → <span style={{color: '#FFE11A'}}>Inscreva-se</span></div></div>)}
+        {novaLegenda}
+        {f >= data.frames - 60 && <SeloFiccao />}
+      </AbsoluteFill>
+    );
+  }
   const enter = si === 0 ? 1 : pop(f, s0);
   const leak = si > 0 ? Math.max(0, 1 - (f - s0) / 12) : 0;
   const suspense = sc.id === 's13' ? 0.35 + 0.25 * Math.exp(-(((t * 1.6) % 1) * 9)) : 0;
@@ -214,7 +234,7 @@ export const Video: React.FC<{data: Data}> = ({data}) => {
           </div>
         </div>
       )}
-      <Captions words={data.words} t={t} />
+      {mix ? novaLegenda : <Captions words={data.words} t={t} />}
     </AbsoluteFill>
   );
 };
