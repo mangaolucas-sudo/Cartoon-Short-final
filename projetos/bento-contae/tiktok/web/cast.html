@@ -1,0 +1,10 @@
+<!doctype html><html><body style="margin:0;background:#3a2a50"><canvas id="c" width="2400" height="2000"></canvas>
+<script type="module">
+import * as T from './toon.js';
+const c = document.getElementById('c'), g = c.getContext('2d');
+const L = [['bento',{expr:'wink',L:'point',R:'hang'}],['ze',{expr:'excited',L:'cheer',R:'cheer',shimmer:0.3}],['cida',{expr:'stern',L:'hip',R:'pull'}],['casa',{expr:'sly',L:'hang',R:'hat',hatTilt:-8,propL:'notes'}],
+ ['c0',{expr:'cry',tears:1,tear:0.3}],['c1',{expr:'happy',L:'cheer',R:'cheer'}],['ze',{expr:'cry',L:'cover',R:'cover',sit:1}],['bento',{expr:'serious',L:'cross',R:'cross'}],
+ ['ze',{expr:'grin',R:'hold',propR:'chip',L:'hang'}],['c5',{expr:'sad'}],['casa',{expr:'grin_o',L:'clap',R:'clap',clap:0.2}],['c3',{expr:'shock'}]];
+L.forEach(([k,o],i)=>{ g.save(); g.translate((i%6)*400,Math.floor(i/6)*1000); g.scale(400/600,1); const p=new T.Pen(g); T.bean(p,k,{seed:3+i,...o}); g.restore(); });
+window.done=1;
+</script></body></html>

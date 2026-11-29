@@ -1,0 +1,5 @@
+<!doctype html><html><body><script type="module">
+import * as T from './toon.js';
+window.drawSprite = (who, opts, w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.setTransform(w / 600, 0, 0, h / 1000, 0, 0); T.bean(new T.Pen(g), who, opts); return c.toDataURL('image/png'); };
+window.done = 1;
+</script></body></html>
