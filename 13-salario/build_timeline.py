@@ -28,6 +28,8 @@ def load(name):
         if n == "seia": w["w"] = w["w"].replace("seia", "ceia")
         if n == "contracheque": w["w"] = w["w"].replace("Contracheque", "contracheque")
         if n == "natal": w["w"] = w["w"].replace("natal", "Natal")
+        if n == "vento": w["w"] = w["w"].replace("vento", "Bento"); n = "bento"
+        if n == "um" and prev == "com" and i + 1 < len(out) and norm(out[i + 1]["w"]) == "rh": w["w"] = "o"
         if n == "bento": w["w"] = w["w"].replace("bento", "Bento")
     dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                                           "-of", "csv=p=0", f"narracao_{name}.mp3"]))
@@ -55,6 +57,8 @@ def build(name):
     def scene(sid, start, bg, **cues):
         sc.append({"id": sid, "start": start, "cues": cues, "bg": bg})
 
+    if not tt:
+        return build_yt(name, words, dur, at)
     # HISTÓRIA (cenário novo) — bg "n_*" só serve para ambiência/whoosh
     scene("s1", 0.0, [(0.0, "n_sala", 0)], calma=at("calma"), patrao=at("nao foi o patrao"))
     t = at("o marcos ganha")
@@ -90,6 +94,40 @@ def build(name):
     t = at("no dia 18 o marcos")
     scene("s15", t, [(t, "n_sala", 0)], abriu=at("abriu", t), menor=at("veio menor de novo", t))
 
+    finish(name, sc, words, dur)
+
+
+def build_yt(name, words, dur, at):
+    sc = []
+
+    def scene(sid, start, bg, **cues):
+        sc.append({"id": sid, "start": start, "cues": cues, "bg": bg})
+    scene("s1", 0.0, [(0.0, "n_sala", 0)], patrao=at("nao foi o patrao"))
+    t = at("o marcos ganha")
+    scene("s2", t, [(t, "n_escritorio", 0)], nov=at("a primeira parcela veio", t), p1=at("2.500", t))
+    t = at("a segunda", t)
+    n = at("1.998", t)
+    scene("s4", t, [(t, "n_sala", 1)], n1998=n, menos=round(n + 0.8, 3))
+    t = at("calma que o bento")
+    scene("s6", t, [(t, "raios", 0)], bento=at("bento", t))
+    t = at("a primeira parcela vem")
+    scene("s7", t, [(t, "lousa", 0), (at("o inss", t), "escritorio", 0), (at("sai todo", t), "escritorio", 1)],
+          inss=at("o inss", t), segunda=at("na segunda", t))
+    t = at("por isso ela")
+    scene("s8", t, [(t, "raios", 1)], regra=at("menor", t), erro=at("mas tem prazo", t))
+    t = at("primeira ate")
+    scene("s10", t, [(t, "lousa", 2), (at("segunda ate", t), "lousa", 0), (at("esse ano", t), "raios", 2)],
+          seg=at("segunda ate", t), domingo=at("esse ano", t), sexta=at("sexta", t))
+    t = at("nao caiu")
+    scene("s12", t, [(t, "raios", 0), (at("e se nao", t), "tribunal", 2)], rh=at("fala com", t), mt=at("ministerio", t))
+    t = at("manda pra quem")
+    scene("s14", t, [(t, "estudio", 0)])
+    t = at("no dia 18 o marcos")
+    scene("s15", t, [(t, "n_sala", 0)], abriu=at("abriu", t), menor=at("veio menor de novo", t))
+    finish(name, sc, words, dur)
+
+
+def finish(name, sc, words, dur):
     for i, s in enumerate(sc):
         if i: s["start"] = max(0.0, s["start"] - LEAD)
         s["cues"] = {k: max(0.0, v - LEAD) for k, v in s["cues"].items()}
@@ -119,8 +157,8 @@ def sequences(sc, bgs, dur):
         end = sc[i + 1]["start"] if i + 1 < len(sc) else dur
         q = s["seq"] = {}
         k = s["id"]
-        if k == "s1": add("ding", 0.0); add("womp", 0.1); add("impact", 0.1); add("boing", 0.15); add("pop", c["calma"]); add("pop", c["patrao"])
-        if k == "s2": add("paper", s0 + 0.05); add("ding", c["nov"]); add("register", c["p1"]); add("cheer", c["redondo"], d=1.4); add("confetti", c["redondo"])
+        if k == "s1": add("ding", 0.0); add("womp", 0.1); add("impact", 0.1); add("boing", 0.15); [add("pop", c[kk]) for kk in ("calma", "patrao") if kk in c]
+        if k == "s2": add("paper", s0 + 0.05); add("ding", c["nov"]); add("register", c["p1"]); ("redondo" in c) and (add("cheer", c["redondo"], d=1.4), add("confetti", c["redondo"]))
         if k == "s3":
             q["steps"] = [round(s0 + 0.1 + j * 0.22, 3) for j in range(4)]
             for t in q["steps"]: add("step", t)
@@ -142,7 +180,7 @@ def sequences(sc, bgs, dur):
             q["gavel"] = [round(c["multa"] + 0.25, 3), round(c["multa"] + 0.6, 3)]
             for t in q["gavel"]: add("gavel", t)
         if k == "s12":
-            for j, kk in enumerate(("rh", "cc", "mt")): add("pop", c[kk]); add("blip", c[kk] + 0.05, n=j * 2)
+            for j, kk in enumerate(k2 for k2 in ("rh", "cc", "mt") if k2 in c): add("pop", c[kk]); add("blip", c[kk] + 0.05, n=j * 2)
         if k == "s13": add("chime", s0 + 0.2); add("pen", c["cheio"], d=0.5); add("ding", c["cheio"] + 0.3)
         if k == "s14":
             add("pop", s0 + 0.1)

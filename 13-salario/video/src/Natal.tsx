@@ -400,7 +400,7 @@ export const NovoStory: React.FC<{x: Ctx}> = ({x}) => {
     } else if (id === 's4') {
       label = '2ª PARCELA'; value = 'R$ 2.500'; col = '#2c9877'; ok = undefined; loading = (f - s0) / 8;
       m = {...m, expr: 'happy', pose: PHONE, holdR: <CelMao glow />};
-      pill = {i: '📆', t: 'DIA 18 DE DEZEMBRO', c: '#FFFFFF', a: s0};
+      pill = x.data.name === 'youtube' ? {i: '📆', t: 'E A 2ª PARCELA?', c: '#FFFFFF', a: s0} : {i: '📆', t: 'DIA 18 DE DEZEMBRO', c: '#FFFFFF', a: s0};
       if (after('n1998')) { loading = undefined; value = 'R$ 1.998'; col = '#E0443A'; ok = false; pill = {i: '😱', t: 'CAIU R$ 1.998', c: '#FF4D5A', a: c.n1998};
         m = {...m, expr: 'shock', pose: PHONE_SHOCK, dy: hop(f, c.n1998, 30)}; cam = -70; }
       if (after('menos')) { badge = c.menos; pill = {i: '💸', t: 'R$ 500 A MENOS', c: '#FF4D5A', a: c.menos}; m = {...m, expr: 'sad', pose: PHONE}; }

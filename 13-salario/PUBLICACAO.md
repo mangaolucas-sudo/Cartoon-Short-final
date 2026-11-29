@@ -16,7 +16,7 @@ Seu 13º veio 500 reais menor. Foi erro do patrão? 😱 Manda pra quem já tá 
 Seu 13º já caiu? 🅰️ sim, certinho 🅱️ ainda não 👇
 ```
 
-## YouTube Shorts (versão curta — aguardando a narração nova)
+## YouTube Shorts (`saida/salario13_youtube.mp4`, 41 s)
 **Título:**
 ```
 Seu 13º veio 500 reais menor. Foi erro do patrão?

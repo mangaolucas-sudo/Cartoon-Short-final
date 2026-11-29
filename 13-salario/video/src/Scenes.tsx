@@ -114,7 +114,7 @@ export const DEFS: Record<string, Def> = {
   },
   s8: {
     lead: 'bento',
-    heads: ({s0, c}) => [{at: s0, text: 'POR ISSO [VEM MENOR]'}, {at: c.erro, text: 'NÃO É ERRO. [É A REGRA]'}],
+    heads: ({s0, c, data}) => [{at: s0, text: 'POR ISSO [VEM MENOR]'}, {at: c.erro, text: data.name === 'youtube' ? 'MAS TEM [PRAZO] ⏰' : 'NÃO É ERRO. [É A REGRA]'}],
     cues: ({s0, c}) => [{at: s0, e: 'explicando'}, {at: c.regra, e: 'confiante'}],
     draw: ({f, s0, c}) => (
       <>
@@ -180,8 +180,10 @@ export const DEFS: Record<string, Def> = {
     heads: ({s0}) => [{at: s0, text: 'NÃO CAIU? [FAZ ASSIM] 👇'}],
     cues: ({s0, c}) => [{at: s0, e: 'explicando'}, {at: c.mt, e: 'confiante'}],
     draw: ({f, c}) => {
-      const n = [c.rh, c.cc, c.mt].filter((a) => f >= a).length;
-      return <At x={330} y={870}><R.Checklist w={630} items={['FALA COM O RH', 'GUARDA O CONTRACHEQUE', 'MINISTÉRIO DO TRABALHO']} n={n} /></At>;
+      const keys = [c.rh, c.cc, c.mt].filter((a) => a !== undefined);
+      const n = keys.filter((a) => f >= a).length;
+      const items = c.cc !== undefined ? ['FALA COM O RH', 'GUARDA O CONTRACHEQUE', 'MINISTÉRIO DO TRABALHO'] : ['FALA COM O RH', 'MINISTÉRIO DO TRABALHO'];
+      return <At x={330} y={870}><R.Checklist w={630} items={items} n={n} /></At>;
     },
   },
   s14: {
