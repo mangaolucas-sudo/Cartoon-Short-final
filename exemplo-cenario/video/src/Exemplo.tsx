@@ -185,7 +185,7 @@ const groups = (() => {
   WORDS.forEach((w, i) => {
     cur.push(i);
     const nxt = WORDS[i + 1];
-    const brk = /[.,!?:]$/.test(w.w) || cur.length === 3 || (cur.length === 2 && nxt && /[.,!?:]$/.test(nxt.w) && nxt.w.length > 6);
+    const brk = /[.,!?:]$/.test(w.w) || cur.length === 3 || (cur.length === 2 && nxt && !/[.,!?:]$/.test(nxt.w) && !!WORDS[i + 2] && /[.!?:]$/.test(WORDS[i + 2].w));
     if (brk) { g.push(cur); cur = []; }
   });
   if (cur.length) g.push(cur);
@@ -271,7 +271,7 @@ export const Exemplo: React.FC = () => {
         {!cena2 ? <Sala t={t} /> : <Rua t={t} />}
         <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
           {!cena2 ? (
-            <Person P={DONA_LU} x={620} y={1500 - pulo} s={0.55} t={t} expr={t >= 3.0 ? 'shock' : 'smile'}
+            <Person P={DONA_LU} x={640} y={1360 - pulo} s={0.6} t={t} expr={t >= 3.0 ? 'shock' : 'smile'}
               pose={t >= 3.0 ? {L: [40, -125], R: [150, 60]} : {L: [40, -125], R: [40, 70]}}
               holdL={<g transform="translate(-30 -110) scale(0.24)"><Celular k={msg} /></g>} />
           ) : (
@@ -282,9 +282,9 @@ export const Exemplo: React.FC = () => {
                 const x = ((r(i) * 1300 + t * (60 + i * 14) * dir) % 1300 + 1300) % 1300 - 110;
                 return <Person key={i} P={sp} x={x} y={1290 + (i % 2) * 18} s={0.3} t={t} expr="smile" flip={dir < 0} walk={t * 1.6 + i} pose={POSES.walk} />;
               })}
-              <Person P={DONA_LU} x={300} y={1500} s={0.5} t={t} expr="worried" pose={{L: [40, -125], R: [40, 70]}}
+              <Person P={DONA_LU} x={300} y={1370} s={0.56} t={t} expr="worried" pose={{L: [40, -125], R: [40, 70]}}
                 holdL={<g transform="translate(-30 -110) scale(0.24)"><Celular k={1} /></g>} look={0.8} />
-              <Person P={BENTO} x={interpolate(t, [4.4, 5.1], [1250, 760], {extrapolateRight: 'clamp', easing: Easing.out(Easing.quad)})} y={1520} s={0.56} t={t}
+              <Person P={BENTO} x={interpolate(t, [4.4, 5.1], [1250, 760], {extrapolateRight: 'clamp', easing: Easing.out(Easing.quad)})} y={1380} s={0.6} t={t}
                 expr={t < 5.1 ? 'smile' : t > 6.6 ? 'angry' : 'smug'} walk={t < 5.1 ? t * 3 : null}
                 pose={t < 5.1 ? POSES.walk : t > 6.6 ? {L: [8, 0], R: [150, 15]} : POSES.give} finger={t > 6.6 ? 'up' : null}
                 talk={t > 5.2 ? 0.8 : 0} look={-0.6} />
