@@ -1,0 +1,402 @@
+{
+ "title": "Test: Louisiana Purchase",
+ "fps": 30,
+ "durationSec": 18,
+ "basemap": "basemap/borders.geojson",
+ "cast": {
+  "napoleon": {
+   "name": "Napoleon",
+   "costume": {
+    "coat": "#1f3a8a",
+    "vest": "#f1ead6",
+    "sash": "#c62828",
+    "hat": "bicorne",
+    "hair": "short",
+    "hairColor": "#3a2717",
+    "epaulets": true,
+    "collar": "cravat"
+   }
+  },
+  "monroe": {
+   "name": "James Monroe",
+   "costume": {
+    "coat": "#2b2b2b",
+    "vest": "#efe6cf",
+    "hat": "wig",
+    "collar": "cravat"
+   }
+  },
+  "livingston": {
+   "name": "Robert Livingston",
+   "costume": {
+    "coat": "#5a3a22",
+    "vest": "#efe6cf",
+    "hair": "short",
+    "hairColor": "#6b4a2a",
+    "collar": "cravat"
+   }
+  },
+  "soldier": {
+   "name": "French soldier",
+   "costume": {
+    "coat": "#1f3a8a",
+    "belt": "#f4f1e8",
+    "hat": "shako",
+    "plume": "#c62828"
+   }
+  }
+ },
+ "beats": [
+  {
+   "start": 0,
+   "end": 4,
+   "camera": {
+    "center": [
+     -40,
+     35
+    ],
+    "zoom": 2.2
+   },
+   "highlights": [
+    {
+     "match": [
+      "United States of America"
+     ],
+     "fill": "#2A95A8",
+     "label": "USA",
+     "flag": "us",
+     "t": 0.2
+    },
+    {
+     "match": [
+      "France"
+     ],
+     "fill": "#2B4AA8",
+     "label": "France",
+     "flag": "fr",
+     "t": 0.4,
+     "labelAt": [
+      2.5,
+      46.5
+     ]
+    }
+   ],
+   "routes": [
+    {
+     "from": [
+      -74,
+      39
+     ],
+     "to": [
+      -4,
+      47
+     ],
+     "kind": "ship",
+     "t0": 0.6,
+     "t1": 3.6,
+     "sailFlag": "us"
+    }
+   ],
+   "characters": [
+    {
+     "id": "napoleon",
+     "at": [
+      12,
+      50
+     ],
+     "pose": "wave",
+     "face": "left",
+     "enter": 0.3
+    }
+   ],
+   "note": "Diplomats sail from the USA to France"
+  },
+  {
+   "start": 4,
+   "end": 8.5,
+   "camera": {
+    "center": [
+     -92,
+     36
+    ],
+    "zoom": 4.2
+   },
+   "year": "1802",
+   "highlights": [
+    {
+     "match": [
+      "Luisiana"
+     ],
+     "by": "NAME",
+     "fill": "#3E5FC2",
+     "label": "Louisiana",
+     "t": 0.8
+    }
+   ],
+   "pins": [
+    {
+     "at": [
+      -90.07,
+      29.95
+     ],
+     "label": "New Orleans",
+     "icon": "city",
+     "t": 1.5,
+     "size": 0.8
+    }
+   ],
+   "characters": [
+    {
+     "id": "monroe",
+     "at": [
+      -82,
+      40
+     ],
+     "pose": "point",
+     "face": "left",
+     "enter": 1.2,
+     "expr": "smile",
+     "poseAt": [
+      {
+       "t": 2.8,
+       "expr": "jawdrop",
+       "pose": "shock"
+      }
+     ]
+    },
+    {
+     "id": "livingston",
+     "at": [
+      -76,
+      36.5
+     ],
+     "pose": "hold",
+     "hold": "moneybag",
+     "face": "left",
+     "enter": 1.4,
+     "poseAt": [
+      {
+       "t": 2.9,
+       "expr": "jawdrop",
+       "pose": "shock"
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "text": "ENTIRE TERRITORY?!",
+    "at": [
+     -95,
+     41
+    ],
+    "t": 2.6
+   }
+  },
+  {
+   "start": 8.5,
+   "end": 13,
+   "mode": "scene",
+   "env": "beach",
+   "characters": [
+    {
+     "id": "soldier",
+     "x": 0.25,
+     "y": 0.8,
+     "pose": "hold",
+     "hold": "musket",
+     "enter": 0.1,
+     "tint": "#F2D61D",
+     "poseAt": [
+      {
+       "t": 1.6,
+       "expr": "dead"
+      }
+     ],
+     "fall": 1.7
+    },
+    {
+     "id": "soldier",
+     "x": 0.72,
+     "y": 0.84,
+     "pose": "shock",
+     "expr": "shock",
+     "face": "left",
+     "enter": 0.3,
+     "bubble": {
+      "text": "YELLOW FEVER!",
+      "t": 0.8,
+      "style": "speech"
+     }
+    }
+   ]
+  },
+  {
+   "start": 13,
+   "end": 18,
+   "camera": {
+    "center": [
+     1,
+     50
+    ],
+    "zoom": 11
+   },
+   "rewind": true,
+   "highlights": [
+    {
+     "match": [
+      "UK"
+     ],
+     "by": "SUBJECTO",
+     "fill": "#C92828",
+     "label": "Britain",
+     "flag": "gb",
+     "t": 0.2,
+     "labelAt": [
+      -2.5,
+      54.2
+     ]
+    }
+   ],
+   "routes": [
+    {
+     "from": [
+      -1.5,
+      52.5
+     ],
+     "to": [
+      2.4,
+      47.2
+     ],
+     "kind": "attack",
+     "color": "#C92828",
+     "t0": 0.6,
+     "t1": 2.0
+    }
+   ],
+   "props": [
+    {
+     "icon": "battle",
+     "at": [
+      1.5,
+      48.6
+     ],
+     "t": 2.0,
+     "size": 0.9
+    }
+   ],
+   "characters": [
+    {
+     "id": "napoleon",
+     "at": [
+      6.5,
+      45.8
+     ],
+     "pose": "fight",
+     "hold": "sword",
+     "expr": "angry",
+     "face": "left",
+     "enter": 0.4
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "w": "Two",
+   "start": 0.2,
+   "end": 0.5
+  },
+  {
+   "w": "diplomats",
+   "start": 0.5,
+   "end": 1.1
+  },
+  {
+   "w": "sail",
+   "start": 1.1,
+   "end": 1.4
+  },
+  {
+   "w": "to",
+   "start": 1.4,
+   "end": 1.5
+  },
+  {
+   "w": "France.",
+   "start": 1.5,
+   "end": 2.1
+  },
+  {
+   "w": "They",
+   "start": 4.3,
+   "end": 4.5
+  },
+  {
+   "w": "want",
+   "start": 4.5,
+   "end": 4.8
+  },
+  {
+   "w": "one",
+   "start": 4.8,
+   "end": 5.1
+  },
+  {
+   "w": "city.",
+   "start": 5.1,
+   "end": 5.6
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.1,
+   "file": "whoosh.wav"
+  },
+  {
+   "t": 0.35,
+   "file": "pop.wav"
+  },
+  {
+   "t": 0.7,
+   "file": "waves.wav",
+   "gain": 0.4
+  },
+  {
+   "t": 4.0,
+   "file": "whoosh.wav"
+  },
+  {
+   "t": 4.8,
+   "file": "chalk.wav"
+  },
+  {
+   "t": 5.5,
+   "file": "pop.wav"
+  },
+  {
+   "t": 6.8,
+   "file": "jawdrop.wav"
+  },
+  {
+   "t": 8.5,
+   "file": "whoosh.wav"
+  },
+  {
+   "t": 10.2,
+   "file": "sad_trombone.wav",
+   "gain": 0.5
+  },
+  {
+   "t": 13.6,
+   "file": "arrow.wav"
+  },
+  {
+   "t": 15.0,
+   "file": "boom.wav"
+  },
+  {
+   "t": 17.1,
+   "file": "rewind.wav"
+  }
+ ]
+}
