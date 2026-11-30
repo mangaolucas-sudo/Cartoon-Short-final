@@ -25,7 +25,14 @@ def load(name):
         out.append(w)
     for i, w in enumerate(out):
         n = norm(w["w"]); prev = norm(out[i - 1]["w"]) if i else ""
-        if n == "ned": w["w"] = w["w"].replace("NED", "MED")
+        if n == "ned": w["w"] = "MED" + ("." if i + 1 < len(out) and norm(out[i + 1]["w"]) == "no" else ",")
+        if n == "seguinte" and prev == "dia": w["w"] = "seguinte,"
+        if n == "disse": w["w"] = "diz"
+        if n == "no" and prev in ("ned", "med"): w["w"] = "No"
+        if n == "a" and prev == "seguinte" and w["w"] == "A": w["w"] = "a"
+        if n == "olhe": w["w"] = "olha"
+        if n == "prontar": w["w"] = "pra um tal"
+        if n == "j" and i + 1 < len(out) and out[i + 1]["w"] == ".S.": w["w"] = "J.S."; w["e"] = out[i + 1]["e"]; out[i + 1]["drop"] = True
         if n == "mecamismo": w["w"] = "Mecanismo"
         if n == "jss": w["w"] = "J.S."
         if n == "conta" and i + 1 < len(out) and norm(out[i + 1]["w"]) == "e": w["w"] = "Contaê."; out[i + 1]["drop"] = True
@@ -58,7 +65,26 @@ def build(name):
         sc.append({"id": sid, "start": start, "cues": cues, "bg": bg})
     tt = name == "tiktok"
     scene("s1", 0.0, [(0.0, "n_casa", 0)])
-    t = at("a julia achou") if tt else at("a julia pagou")
+    if not tt:
+        t = at("ela mandou")
+        scene("s4", t, [(t, "n_casa", 0)], mandou=t, resp=at("esse pix nao caiu", t))
+        t = at("o dinheiro foi")
+        scene("s5", t, [(t, "n_casa", 1)], jss=at("j.s.", t))
+        t = at("calma que o bento")
+        scene("s6", t, [(t, "raios", 0)], bento=at("bento", t))
+        t = at("isso e o golpe")
+        scene("s7", t, [(t, "lousa", 0)], troca=at("trocado", t))
+        t = at("o valor e o mesmo")
+        scene("s8", t, [(t, "raios", 1)], muda=at("o que muda", t))
+        t = at("antes de confirmar")
+        scene("s9", t, [(t, "escritorio", 2), (at("olha o nome", t), "lousa", 0), (at("nao e o nome", t), "raios", 0)],
+              nome=at("olha o nome", t), naoe=at("nao e o nome", t), cancela=at("cancela", t))
+        t = at("ja pagou")
+        scene("s10", t, [(t, "raios", 2)], liga=at("liga para", t), med=at("pede o med", t))
+        t = at("no dia seguinte")
+        scene("s13", t, [(t, "n_casa", 2)], pagar=at("foi pagar", t), nome=at("e o nome que", t))
+        return finish(name, sc, words, dur)
+    t = at("a julia achou")
     if tt:
         scene("s2", t, [(t, "n_casa", 1)], n400=at("400", t), desconto=at("com desconto", t))
         t = at("copiou o codigo")
@@ -115,7 +141,8 @@ def sequences(sc, bgs, dur):
     fx = []
     add = lambda k, t, **kw: fx.append({"k": k, "t": round(t, 3), **kw})
     for i, s in enumerate(sc):
-        c, s0 = s["cues"], s["start"]
+        c, s0 = dict(s["cues"]), s["start"]
+        c = type("C", (dict,), {"__missing__": lambda self, k: -100.0})(c)
         end = sc[i + 1]["start"] if i + 1 < len(sc) else dur
         q = s["seq"] = {}
         k = s["id"]
@@ -151,6 +178,7 @@ def sequences(sc, bgs, dur):
     ends = [b["at"] for b in bgs[1:]] + [dur]
     for b, e in zip(bgs, ends):
         add("amb", b["at"], d=round(e - b["at"], 3), a=AMB.get(b["kind"], "room"))
+    fx = [e for e in fx if e["t"] >= 0 or e["k"] == "amb"]
     fx.sort(key=lambda x: x["t"])
     return fx
 

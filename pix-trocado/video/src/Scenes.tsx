@@ -120,7 +120,7 @@ export const DEFS: Record<string, Def> = {
     cues: ({s0, c}) => [{at: s0, e: 'explicando'}, {at: c.med, e: 'apontando'}, {at: c.avisa, e: 'confiante'}],
     draw: ({f, c}) => {
       const n = [c.liga, c.med, c.bo, c.avisa].filter((a) => a !== undefined && f >= a).length;
-      return <At x={330} y={840}><Lista w={630} items={['LIGA PRO BANCO', 'PEDE O MED', 'FAZ O B.O.', 'AVISA A LOJA']} n={n} /></At>;
+      return <At x={330} y={840}><Lista w={630} items={c.bo !== undefined ? ['LIGA PRO BANCO', 'PEDE O MED', 'FAZ O B.O.', 'AVISA A LOJA'] : ['LIGA PRO BANCO', 'PEDE O MED']} n={n} /></At>;
     },
   },
   s11: {
