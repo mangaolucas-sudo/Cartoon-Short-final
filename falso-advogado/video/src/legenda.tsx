@@ -51,7 +51,7 @@ export const Legenda: React.FC<{t: number; words: Wd[]; groups: number[][]; keys
           const w = words[i]; const n = w.w.toLowerCase().replace(/[^a-zà-ú0-9]/g, '');
           const active = t >= w.s && t < Math.max(w.e, w.s + 0.14);
           const col = keys[n] ?? (active ? '#FFD84D' : '#FFFFFF');
-          return <span key={i} style={{color: col, display: 'inline-block', margin: '0 13px', transform: `translateY(${active ? -6 : 0}px)`}}>
+          return <span key={i} style={{color: col, display: 'inline-block', margin: '0 13px', transform: 'none'}}>
             {w.w.replace(/[.,;:]+$/, '').toUpperCase()}</span>;
         })}
       </div>

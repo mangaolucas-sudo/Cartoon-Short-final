@@ -12,7 +12,7 @@ const W = (n: number, fn: (i: number) => React.ReactNode) => Array.from({length:
 const txt = (s: number, c = '#fff'): React.CSSProperties =>
   ({font: `900 ${s}px/0.98 Inter`, color: c, WebkitTextStroke: `${s / 5.5}px #1A0E06`, paintOrder: 'stroke fill', textAlign: 'center'});
 const At: React.FC<{x: number; y: number; s?: number; r?: number; children: React.ReactNode}> = ({x, y, s = 1, r = 0, children}) => (
-  <div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%, -50%) rotate(${r}deg) scale(${s})`,
+  <div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%, -50%) rotate(${Math.abs(r) <= 12 ? 0 : r}deg) scale(${s})`,
     filter: 'drop-shadow(0 14px 0 rgba(40,14,0,0.35))'}}>{children}</div>
 );
 const Tag: React.FC<{txt: string; bg: string}> = ({txt: t, bg}) => (

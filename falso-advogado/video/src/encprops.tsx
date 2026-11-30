@@ -118,7 +118,7 @@ export const AppOficial: React.FC<{w?: number; k: number; result?: number}> = ({
 export const Cobrancas: React.FC<{w?: number; n: number; total?: number; labels?: string[][]; soma?: string}> = ({w = 440, n, total = 0, labels = [['TAXA DE LIBERAÇÃO', 'R$ 89,90'], ['FRETE DA DEVOLUÇÃO', 'R$ 150,00']], soma = '= R$ 239,90'}) => (
   <svg width={w} height={w * 1.1} viewBox="0 0 440 484" style={{overflow: 'visible'}}>
     {labels.map(([l, v], i) => i < n && (
-      <g key={i} transform={`translate(${20 + i * 20} ${20 + i * 130}) rotate(${i ? 3 : -3})`}>
+      <g key={i} transform={`translate(30 ${20 + i * 130})`}>
         <rect width={380} height={150} rx={14} fill="#FFFDF5" stroke={INK} strokeWidth={8} />
         <Tx x={190} y={56} s={28} fill="#7A6A5A">{l}</Tx>
         <Tx x={190} y={120} s={56} fill="#E0443A">{v}</Tx>

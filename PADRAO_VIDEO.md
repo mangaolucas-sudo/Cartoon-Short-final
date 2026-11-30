@@ -38,3 +38,10 @@ Legenda palavra por palavra, até 3 palavras, bold branco com contorno preto e p
 ## Capas alinhadas
 - Grade fixa: selo "O BENTO RESOLVE" (y 300) → título centralizado em 2 linhas (y 380–650) → duas colunas com eixos x 300 (objeto) e x 790 (personagem), centro em y ≈ 1060 → etiqueta centralizada em y 1560.
 - Tudo dentro do miolo 3:4 (y 240–1680). Cenário da capa diferente do cenário principal do vídeo.
+
+## Tudo reto e alinhado (vídeos e capas)
+- **Nada inclinado:** cartões, celulares, etiquetas, carimbos e capas ficam retos (0°). Só giram objetos em movimento (moedas, notas voando).
+- **Colunas fixas:** objeto principal em x 330 (um só) ou em x 180 / 490 (par), sempre na mesma altura; personagem em x 760 (lei) ou 760–800 (história); etiquetas de apoio em x 760.
+- **Legenda:** todas as palavras na mesma linha de base (a palavra falada só muda de cor, não sobe).
+- **Títulos do topo** com no máximo 2 linhas (fonte menor se o texto passar de 18 letras); emoji só se couber na mesma linha.
+- Os componentes de posição (`At`, `Abs`, capa) zeram qualquer inclinação estática de até 12°.

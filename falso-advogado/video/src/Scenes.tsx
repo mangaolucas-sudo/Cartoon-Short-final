@@ -31,7 +31,7 @@ export const lastIdx = (arr: number[], f: number) => { let i = -1; arr.forEach((
 export const At: React.FC<{x: number; y: number; s?: number; r?: number; o?: number; sh?: boolean; children: React.ReactNode}> =
   ({x, y, s = 1, r = 0, o = 1, sh = true, children}) =>
     s <= 0 ? null : (
-      <div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%, -50%) rotate(${r}deg) scale(${s})`,
+      <div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%, -50%) rotate(${Math.abs(r) <= 12 ? 0 : r}deg) scale(${s})`,
         opacity: o, filter: sh ? 'drop-shadow(0 14px 0 rgba(40,14,0,0.35)) drop-shadow(0 0 30px rgba(0,0,0,0.25))' : undefined}}>{children}</div>
     );
 const Stage: React.FC<{children: React.ReactNode}> = ({children}) => (
@@ -87,8 +87,8 @@ export const DEFS: Record<string, Def> = {
       const k = Math.max(0, Math.min(1, (f - s0 - 16) / 14));
       return (
         <>
-          <At x={330} y={860} s={pop(f, s0) * 1.0}><Ficha k={k} /></At>
-          {k >= 1 && <At x={520} y={600} r={8} s={pop(f, s0 + 30)}><Etq txt="É GOLPISTA 🎭" bg="#E0443A" /></At>}
+          <At x={330} y={830} s={pop(f, s0) * 0.95}><Ficha k={k} /></At>
+          {k >= 1 && <At x={330} y={1105} s={pop(f, s0 + 30)}><Etq txt="É GOLPISTA 🎭" bg="#E0443A" /></At>}
         </>
       );
     },
@@ -104,17 +104,17 @@ export const DEFS: Record<string, Def> = {
   },
   s10: {
     lead: 'bento',
-    heads: ({s0, c}) => [{at: s0, text: 'COPIA A FOTO [E O ESCRITÓRIO]'}, {at: c.cria, text: 'NÚMERO [NOVO] ⚠️'}],
+    heads: ({s0, c}) => [{at: s0, text: 'COPIA A FOTO [E O ESCRITÓRIO]'}, {at: c.cria, text: 'NÚMERO [NOVO]'}],
     cues: ({s0, c}) => [{at: s0, e: 'explicando'}, {at: c.cria, e: 'apontando'}],
     draw: ({f, s0, c}) => {
       const k = Math.max(0, Math.min(1, (f - s0 - 8) / 16));
       return (
         <>
-          <At x={185} y={830} s={pop(f, s0) * 1.12} r={-3}><Contato num={NUM_REAL} /></At>
-          {k > 0 && <At x={180 + 320 * k} y={820 - Math.sin(Math.PI * k) * 120} s={k < 1 ? 0.6 : 0} sh={false}><svg width={140} height={140} viewBox="-70 -70 140 140"><Foto r={62} /></svg></At>}
-          {k >= 1 && <At x={500} y={840} s={pop(f, s0 + 24) * 1.12} r={3}><Contato num={NUM_FALSO} bad={f >= c.cria} /></At>}
-          {f >= c.cria && <At x={500} y={1100} s={pop(f, c.cria)}><Etq txt="NÚMERO NOVO ⚠️" bg="#E0443A" size={38} /></At>}
-          {k >= 1 && <At x={185} y={1100} s={pop(f, s0 + 24)}><Etq txt="ORIGINAL" bg="#2c9877" size={38} /></At>}
+          <At x={180} y={840} s={pop(f, s0) * 1.04}><Contato num={NUM_REAL} /></At>
+          {k > 0 && <At x={180 + 310 * k} y={840 - Math.sin(Math.PI * k) * 120} s={k < 1 ? 0.6 : 0} sh={false}><svg width={140} height={140} viewBox="-70 -70 140 140"><Foto r={62} /></svg></At>}
+          {k >= 1 && <At x={490} y={840} s={pop(f, s0 + 24) * 1.04}><Contato num={NUM_FALSO} bad={f >= c.cria} /></At>}
+          {f >= c.cria && <At x={490} y={1100} s={pop(f, c.cria)}><Etq txt="NÚMERO NOVO ⚠️" bg="#E0443A" size={38} /></At>}
+          {k >= 1 && <At x={180} y={1100} s={pop(f, s0 + 24)}><Etq txt="ORIGINAL" bg="#2c9877" size={38} /></At>}
         </>
       );
     },

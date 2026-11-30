@@ -47,7 +47,7 @@ export const Phone: React.FC<{w?: number; price?: string}> = ({w = 260, price = 
     <rect x={6} y={6} width={248} height={456} rx={36} fill="#2A2A30" stroke={INK} strokeWidth={10} />
     <rect x={22} y={44} width={216} height={380} rx={12} fill="#DCEAF2" />
     <rect x={98} y={18} width={64} height={12} rx={6} fill="#555" />
-    <g transform="translate(130 210) rotate(-4)">
+    <g transform="translate(130 210)">
       <rect x={-96} y={-56} width={192} height={112} rx={12} fill="#FFE07A" stroke={INK} strokeWidth={6} />
       <T x={0} y={-24} s={20} fill="#5A3414" max={170}>PRATELEIRA</T>
       <T x={0} y={34} s={50} max={176}>{price}</T>
@@ -124,7 +124,7 @@ export const TV: React.FC<{w?: number; price: string; flash?: boolean}> = ({w = 
       <rect x={180} y={410} width={240} height={24} rx={10} fill="#2A2A30" />
     </g>
     <T x={300} y={210} s={64} fill="#fff" max={480}>TV 75"</T>
-    <g transform="translate(400 300) rotate(-8)">
+    <g transform="translate(400 300)">
       <rect x={-170} y={-70} width={340} height={150} rx={18} fill={flash ? '#FF4A3D' : '#FFE07A'} stroke={INK} strokeWidth={9} />
       <T x={0} y={34} s={92} fill={flash ? '#fff' : INK} max={300}>{price}</T>
     </g>

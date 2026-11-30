@@ -16,7 +16,7 @@ const ease = (k: number) => 1 + 2.70158 * (k - 1) ** 3 + 1.70158 * (k - 1) ** 2;
 const pop = (f: number, at: number) => (f < at ? 0 : 0.4 + 0.6 * ease(Math.min(1, (f - at) / 6)));
 const hop = (f: number, at: number, h = 30) => (f >= at && f < at + 10 ? Math.sin(Math.PI * (f - at) / 10) * h : 0);
 const Abs: React.FC<{x: number; y: number; s?: number; r?: number; children: React.ReactNode}> = ({x, y, s = 1, r: rot = 0, children}) =>
-  s <= 0 ? null : <div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%, -50%) rotate(${rot}deg) scale(${s})`,
+  s <= 0 ? null : <div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%, -50%) rotate(${Math.abs(rot) <= 12 ? 0 : rot}deg) scale(${s})`,
     filter: 'drop-shadow(0 10px 0 rgba(0,0,0,0.3))'}}>{children}</div>;
 
 /* ---------------- COZINHA (manhã) ---------------- */
@@ -202,7 +202,7 @@ export const NovoStory: React.FC<{x: Ctx}> = ({x}) => {
     m = {...m, expr: f >= 3 ? 'happy' : 'surprised', pose: f >= 3 ? {L: [160, 20], R: [40, -125]} : PHONE, holdR: <CelMao buzz={f < 12} t={t} />, dy: hop(f, 3, 30)};
     if (after('taxa')) { pill = {i: '💸', t: 'TAXA DE R$ 2.400?', c: '#FF4D5A', a: c.taxa}; m = {...m, expr: 'worried', pose: PHONE, dy: 0}; }
     ui = <Abs x={300} y={830}><ZapPhone msgs={HOOK_MSG} /></Abs>;
-    if (f >= 3) extra = <Abs x={790} y={560} s={pop(f, 3)} r={4}><Tag txt="R$ 18.000 🤑" bg="#2c9877" /></Abs>;
+    if (f >= 3) extra = <Abs x={760} y={490} s={pop(f, 3)}><Tag txt="R$ 18.000 🤑" bg="#2c9877" /></Abs>;
   }
   if (id === 's2') {
     scen = 'varanda';
@@ -212,7 +212,7 @@ export const NovoStory: React.FC<{x: Ctx}> = ({x}) => {
     if (after('anos')) {
       const y = 2024 + Math.min(2, Math.floor((f - c.anos) / 10));
       pill = {i: '⏳', t: '2 ANOS ESPERANDO', c: '#FFD84D', a: c.anos}; m = {...m, expr: 'sad', pose: POSES.shrug};
-      extra = <Abs x={790} y={560} s={pop(f, c.anos)}><Tag txt={`📅 ${y}`} bg="#2f6fd0" /></Abs>;
+      extra = <Abs x={760} y={490} s={pop(f, c.anos)}><Tag txt={`📅 ${y}`} bg="#2f6fd0" /></Abs>;
     }
   }
   if (id === 's3') {

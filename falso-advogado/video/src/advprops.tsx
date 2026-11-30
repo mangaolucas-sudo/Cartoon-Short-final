@@ -71,7 +71,7 @@ export const Pasta: React.FC<{w?: number; stamp?: number}> = ({w = 400, stamp = 
     <Tx x={200} y={130} s={32}>PROCESSO TRABALHISTA</Tx>
     <Tx x={200} y={178} s={26} fill="#7A6A5A">Nº {NPROC}</Tx>
     <path d="M60 210 H340 M60 245 H300 M60 280 H320" stroke="#C8C0B0" strokeWidth={8} />
-    {stamp > 0 && <g transform={`translate(220 235) rotate(-10) scale(${1.22 - 0.22 * Math.min(1, stamp)})`}>
+    {stamp > 0 && <g transform={`translate(220 235) scale(${1.22 - 0.22 * Math.min(1, stamp)})`}>
       <rect x={-140} y={-46} width={280} height={92} rx={12} fill="rgba(44,152,119,0.12)" stroke="#2c9877" strokeWidth={10} />
       <Tx x={0} y={22} s={60} fill="#2c9877">GANHO ✓</Tx>
     </g>}
