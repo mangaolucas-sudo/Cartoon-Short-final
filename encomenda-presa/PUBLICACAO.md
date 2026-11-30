@@ -1,8 +1,8 @@
 # Publicação — EP "Encomenda presa"
 
 ## Capas
-- **Capa A:** `saida/capa_A.png` — SMS "encomenda retida" + caixa presa com cadeado.
-- **Capa B:** `saida/capa_B.png` — Dr. Bento com o app oficial "NADA A PAGAR ✓".
+- **Capa A:** `saida/capa_A.png` — "ENCOMENDA PRESA?", SMS falso, Carla em choque e caixa presa (entrada do prédio).
+- **Capa B:** `saida/capa_B.png` — "TAXA PRA LIBERAR?", app oficial "NADA A PAGAR ✓" e Dr. Bento (lousa).
 
 ## TikTok (`saida/encomenda_tiktok.mp4`, 72 s)
 **Título:**

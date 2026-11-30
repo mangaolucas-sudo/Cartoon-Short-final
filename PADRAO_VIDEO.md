@@ -29,3 +29,12 @@ Vale para todo Short/TikTok do canal. Os personagens estão em [`personagens/PER
 1080x1920, 30 fps, H.264 + AAC, duração = duração do áudio. Remotion + Whisper local (small, pt) para os tempos de cada palavra.
 Voz a −14 LUFS, trilha bem abaixo (~−27 LUFS), whoosh nas trocas, efeitos sonoros nos momentos-chave e ambiência por cenário.
 Legenda palavra por palavra, até 3 palavras, bold branco com contorno preto e palavra atual em amarela.
+
+## Cenários sempre variados
+- Cada vídeo novo usa **cenários diferentes** dos episódios anteriores: outro ambiente (sala, cozinha, quarto, escritório, rua, loja, portaria, ônibus, praça…) e outra paleta de cores.
+- Dentro do mesmo vídeo, a história também muda de lugar quando a narração permite (ex.: casa → rua → loja), sem repetir o mesmo cenário mais de 2 vezes seguidas.
+- Nas partes da lei, alternar os fundos (raios, lousa, escritório, tribunal, palco, estúdio) e não repetir a mesma sequência de um vídeo para o outro.
+
+## Capas alinhadas
+- Grade fixa: selo "O BENTO RESOLVE" (y 300) → título centralizado em 2 linhas (y 380–650) → duas colunas com eixos x 300 (objeto) e x 790 (personagem), centro em y ≈ 1060 → etiqueta centralizada em y 1560.
+- Tudo dentro do miolo 3:4 (y 240–1680). Cenário da capa diferente do cenário principal do vídeo.
