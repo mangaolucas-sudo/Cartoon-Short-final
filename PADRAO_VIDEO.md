@@ -45,3 +45,11 @@ Legenda palavra por palavra, até 3 palavras, bold branco com contorno preto e p
 - **Legenda:** todas as palavras na mesma linha de base (a palavra falada só muda de cor, não sobe).
 - **Títulos do topo** com no máximo 2 linhas (fonte menor se o texto passar de 18 letras); emoji só se couber na mesma linha.
 - Os componentes de posição (`At`, `Abs`, capa) zeram qualquer inclinação estática de até 12°.
+
+## Câmera viva, cortes rápidos e voz sem pausas (a partir do EP "R$ 412 à toa")
+- **Zoom liberado só na camada da cena** (cenário + personagens): "punch-in" no rosto em sustos e reações fortes (até ~1,35x, por 0,5–1,5 s), sempre centrado no rosto. **Legenda, pílula do topo, títulos e cartões de informação ficam numa camada fixa, sem zoom**, para nada importante ser cortado no Shorts/TikTok.
+- **Câmera sempre se mexendo devagar:** leve aproximação/afastamento e deslocamento contínuo (Ken Burns suave), nunca parada.
+- **Troca de plano a cada 1–2 s:** corte de ângulo, novo objeto entrando ou mudança de enquadramento, sempre com efeito (whoosh, flash, pop, tremor).
+- **Tremor de câmera** em choques, carimbos, valores altos e quedas.
+- **Expressões fortes e animadas:** cada fala muda o rosto/pose do personagem (susto, raiva, alívio, alegria), com transição.
+- **Voz sem pausas:** pausas cortadas para no máximo ~0,08 s em toda a narração (não só no gancho).
