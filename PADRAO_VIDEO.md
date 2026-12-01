@@ -54,3 +54,6 @@ Legenda palavra por palavra, até 3 palavras, bold branco com contorno preto e p
 - **Expressões fortes e animadas:** cada fala muda o rosto/pose do personagem (susto, raiva, alívio, alegria), com transição.
 - **Voz sem pausas:** pausas cortadas para no máximo ~0,08 s em toda a narração (não só no gancho).
 - Nas partes da lei, o zoom forte fica só no cenário; o Dr. Bento recebe no máximo ~1,06x, para nunca cobrir os cartões.
+
+## Entrega de toda produção
+- Junto com os vídeos, sempre colar **na própria resposta** (prontos para copiar): título, descrição e comentário fixado do **TikTok** e do **YouTube**. Também ficam no `PUBLICACAO.md` do episódio.
