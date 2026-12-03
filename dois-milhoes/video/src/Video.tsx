@@ -183,7 +183,7 @@ export const Video: React.FC<{data: Data; mix?: boolean}> = ({data, mix = true})
       <div style={{font: '900 190px/1 Inter', color: '#E5322D', border: '18px solid #E5322D', borderRadius: 30, padding: '10px 40px', background: 'rgba(255,253,245,0.92)',
         boxShadow: '0 16px 0 rgba(0,0,0,0.35)', letterSpacing: 4}}>{gS.txt}</div></div>;
   })();
-  const novaLegenda = <Legenda t={t} words={data.words as any} groups={groups} keys={KEYS} />;
+  const novaLegenda = <Legenda t={t} words={data.words as any} groups={groups} keys={KEYS} y={1245} />;
   if (mix && STORY.has(sc.id)) {
     return (
       <AbsoluteFill style={{background: '#2A1206', overflow: 'hidden'}}>
