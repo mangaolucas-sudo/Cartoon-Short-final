@@ -45,7 +45,7 @@ Eles cavaram um túnel de 80 metros e levaram 164 milhões de reais do Banco Cen
 📌 O furto ao Banco Central de Fortaleza (2005)
 • Uma quadrilha alugou uma casa perto do Banco Central e montou uma loja de grama sintética como fachada.
 • Por cerca de três meses, cavou um túnel de uns 80 metros, com iluminação e ventilação, até embaixo do cofre.
-• No fim de semana de 6 e 7 de agosto de 2005, levou cerca de R$ 164 milhões em notas de R$ 50. O furto foi descoberto na segunda-feira.
+• Num fim de semana de agosto de 2005, levou cerca de R$ 164 milhões em notas de R$ 50. O furto foi descoberto na segunda-feira.
 • Muitos envolvidos foram presos, mas só uma parte do dinheiro foi recuperada.
 
 🛡️ E se roubarem o seu banco?
