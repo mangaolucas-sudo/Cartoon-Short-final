@@ -172,7 +172,7 @@ S = [
  ("k6", "quem tinha dinheiro", "agencia", {"fila": "numa fila", "quad": "e os quadros"}, [], [("womp", 0.2), ("pop", "fila"), ("hmpf", "quad")]),
  ("k7", "um deles", "deposito", {"pap": "nos papeis"}, ["pap"], [("drumroll", 0.0), ("tada", 0.5), ("boing", "pap"), ("impact", "pap+0.3")]),
  ("k6", "e os quadros", "galeria", {"quad": "e os quadros"}, [], [("hmpf", "quad")]),
- ("k7", "foi achado", "deposito", {"pap": "nos papeis"}, ["pap"], [("tada", 0.2), ("boing", "pap"), ("impact", "pap+0.3")]),
+ ("k7", "achado", "deposito", {"pap": "nos papeis"}, ["pap"], [("tada", 0.2), ("boing", "pap"), ("impact", "pap+0.3")]),
  ("k8", "a justica americana", "tribunal", {"cond": "o dono do banco foi"}, ["cond"], [("ding", 0.2), ("gavel", "cond"), ("gavel", "cond+0.25"), ("stamp", "cond")]),
  ("k9", "e se o seu", "hoje", {}, [0.3], [("womp", 0.1), ("impact", 0.3)]),
  ("k10", "calma", "hoje", {}, [], [("step", 0.05), ("step", 0.2), ("step", 0.35), ("tada", 0.6)]),
