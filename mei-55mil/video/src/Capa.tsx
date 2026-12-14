@@ -3,7 +3,7 @@ import {AbsoluteFill, continueRender, delayRender, staticFile} from 'remotion';
 import {Person, BENTO} from './Person';
 import {Escritorio, Sala} from './Kit';
 import {NEIDE} from './Pix';
-import {Guia} from './Mei';
+import {Valor} from './jprops';
 
 /* Capas do EP "Faturou mais de 55 mil? E agora?" (1080x1920). Tudo reto. */
 const txt = (s: number, c = '#fff'): React.CSSProperties =>
@@ -30,7 +30,7 @@ export const Capa: React.FC<{v: 'A' | 'B'}> = ({v}) => {
       </div>
       {v === 'A' ? <>
         <div style={{position: 'absolute', left: 30, right: 30, top: 395, ...txt(78)}}>PASSOU DE 55 MIL?<br /><span style={{color: '#FF5A4E', fontSize: 100}}>VAI PAGAR 10%?</span></div>
-        <div style={{position: 'absolute', left: 790, top: 900, transform: 'translate(-50%, -50%) scale(1.3)'}}><div style={{font: "900 130px Inter", color: "#fff", WebkitTextStroke: "22px #1A0E06", paintOrder: "stroke fill"}}>😱</div></div>
+        <div style={{position: 'absolute', left: 760, top: 860, transform: 'translate(-50%, -50%) scale(0.9)'}}><Valor v="– R$ 7.560 😱" sub="PRO GOVERNO?" col="#E0443A" w={520} /></div>
         <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
           <Person P={NEIDE} x={330} y={1490} s={0.76} t={0.3} expr="shock" pose={{L: [110, -40], R: [110, -40]}} look={0.4} />
         </svg>
