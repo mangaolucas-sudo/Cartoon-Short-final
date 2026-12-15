@@ -19,6 +19,21 @@ export const STORY = new Set(Array.from({length: 15}, (_, i) => `g${i + 1}`));
 const BLUE = '#1E3A8A', ORANGE = '#E0662A';
 const SY = 1100;
 const TYPE: {L: [number, number]; R: [number, number]} = {L: [40, -80], R: [40, -80]};
+const ORELHA: {L: [number, number]; R: [number, number]} = {L: [8, 0], R: [130, 95]};
+const CelOrelha: React.FC = () => (
+  <g transform="rotate(-12)">
+    <rect x={-24} y={-100} width={48} height={104} rx={12} fill="#9A9AA6" stroke={INK} strokeWidth={7} />
+  </g>
+);
+/* mesa do golpista em primeiro plano, com o notebook */
+const Mesa: React.FC<{tela: 'loja' | 'dados' | 'compra'}> = ({tela}) => (
+  <Bg>
+    <g transform="translate(440 813) scale(0.95)"><Notebook tela={tela} /></g>
+    <rect x={-60} y={1240} width={1200} height={40} fill="#6A5442" stroke={INK} strokeWidth={9} />
+    <rect x={-60} y={1280} width={1200} height={650} fill="#54402F" stroke={INK} strokeWidth={9} />
+    <path d="M-60 1430 H1140" stroke="#463426" strokeWidth={8} />
+  </Bg>
+);
 
 /* esconderijo escuro do golpista */
 const Esconderijo: React.FC<{t: number}> = ({t}) => (
@@ -40,6 +55,19 @@ const Esconderijo: React.FC<{t: number}> = ({t}) => (
     <Piso y={1400} a="#3A3A44" b="#33333C" />
   </Bg>
 );
+/* air fryer desenhada */
+export const AirFryer: React.FC = () => (
+  <g stroke={INK} strokeWidth={8} strokeLinejoin="round">
+    <path d="M30 20 Q30 0 50 0 H190 Q210 0 210 20 L222 250 Q222 270 202 270 H38 Q18 270 18 250 Z" fill="#2E2E36" />
+    <rect x={50} y={30} width={140} height={60} rx={12} fill="#1A1A20" />
+    <circle cx={88} cy={60} r={14} fill="#E0662A" strokeWidth={5} />
+    <rect x={112} y={50} width={56} height={22} rx={6} fill="#5DFF8A" strokeWidth={4} />
+    <path d="M34 120 H206 L214 250 H26 Z" fill="#3A3A44" />
+    <rect x={92} y={160} width={56} height={22} rx={11} fill="#C9C2B8" strokeWidth={6} />
+    <path d="M40 270 V285 M200 270 V285" strokeWidth={10} strokeLinecap="round" />
+  </g>
+);
+
 /* notebook do golpista com o que aparece na tela */
 const Notebook: React.FC<{tela: 'loja' | 'dados' | 'compra'}> = ({tela}) => (
   <svg width={620} height={450} viewBox="0 0 620 450" style={{overflow: 'visible'}}>
@@ -49,7 +77,7 @@ const Notebook: React.FC<{tela: 'loja' | 'dados' | 'compra'}> = ({tela}) => (
     {tela === 'loja' && <g>
       <rect x={62} y={28} width={496} height={64} rx={8} fill={RED} />
       <Tx x={310} y={72} s={34} fill="#fff">🔥 MEGA OFERTA DE NATAL</Tx>
-      <text x={170} y={230} fontSize={110} textAnchor="middle">🍟</text>
+      <g transform="translate(108 104) scale(0.8)"><AirFryer /></g>
       <Tx x={410} y={150} s={30} fill="#7A6A5A">AIR FRYER</Tx>
       <Tx x={410} y={196} s={30} fill="#7A6A5A" >DE R$ 600</Tx>
       <path d="M340 186 H480" stroke={RED} strokeWidth={5} />
@@ -147,31 +175,49 @@ export const GolpeStory: React.FC<{x: Ctx}> = ({x}) => {
       break;
     }
     case 'g4': case 'g5': {
-      bg = <Esconderijo t={t} />;
-      on('golpista', {x: 330, expr: 'smug', pose: PHONE, hold: <CelMao />, look: 0.4}); st.focus = ['golpista'];
+      const SENTA = 40;
+      const golp = (tela: 'loja' | 'dados' | 'compra', expr: any = 'smug') => {
+        bg = <Esconderijo t={t} />; st.fg = <Mesa tela={tela} />;
+        on('golpista', {x: 250, expr, pose: ORELHA, hold: <CelOrelha />, look: 0.5, dy: SENTA}); st.focus = ['golpista'];
+      };
+      const tonico = (expr: any) => {
+        on('tonico', {x: 330, expr, pose: ORELHA, hold: <CelOrelha />, look: 0.4}); st.focus = ['tonico'];
+      };
       if (id === 'g4') {
-        P1('🦹', 'DO OUTRO LADO, O GOLPISTA', '#FF4D5A', s0);
-        const fala = after('foi') ? 'FOI O SENHOR?' : after('compra') ? 'COMPRA DE R$ 9.800!' : 'AQUI É DA CENTRAL!';
-        const at = after('foi') ? c.foi : after('compra') ? c.compra : s0 + 6;
-        st.ui = <Abs x={560} y={640} s={pop(f, at) * 1.2}><Balao txt={fala} /></Abs>;
-        if (after('compra')) P1('🎭', '"DETECTAMOS UMA COMPRA"', '#FF4D5A', c.compra);
-        if (after('nao')) { P1('😱', 'O SEU TONICO: "NÃO!"', '#FFD84D', c.nao); st.stamp = big('NÃO FUI EU!', c.nao, '#1E3A8A', SY); }
+        if (!after('nao')) {
+          golp('dados');
+          P1('🦹', 'DO OUTRO LADO, O GOLPISTA', '#FF4D5A', s0);
+          const fala = after('foi') ? 'FOI O SENHOR?' : after('compra') ? 'COMPRA DE R$ 9.800!' : 'AQUI É DA CENTRAL!';
+          const at = after('foi') ? c.foi : after('compra') ? c.compra : s0 + 6;
+          st.ui = <Abs x={680} y={560} s={pop(f, at) * 1.15}><Balao txt={fala} /></Abs>;
+          if (after('compra')) P1('🎭', '"DETECTAMOS UMA COMPRA"', '#FF4D5A', c.compra);
+        } else {
+          tonico('shock');
+          P1('📞', 'O SEU TONICO NA LINHA', '#FFD84D', c.nao);
+          st.ui = <Abs x={700} y={600} s={pop(f, c.nao) * 1.3}><Balao txt="NÃO FUI EU!" col="#1E3A8A" /></Abs>;
+        }
       } else {
-        P1('🎣', 'AGORA VEM A ISCA', '#FF4D5A', s0);
-        st.ui = after('cod') ? card(<Sms />, c.cod + 20, 1.0) : <Abs x={560} y={640} s={pop(f, s0) * 1.2}><Balao txt="ME FALA O CÓDIGO!" col={RED} /></Abs>;
-        if (after('cod') && f < c.cod + 20) st.ui = <Abs x={560} y={640} s={1.2}><Balao txt="ME FALA O CÓDIGO!" col={RED} /></Abs>;
-        if (after('cod')) P1('🔢', 'ME FALA O CÓDIGO DO SMS', '#FF4D5A', c.cod);
+        const resp = after('cod') ? c.cod + 24 : 1e9;
+        if (f < resp) {
+          golp('dados');
+          P1('🎣', 'AGORA VEM A ISCA', '#FF4D5A', s0);
+          st.ui = <Abs x={680} y={560} s={pop(f, s0 + 4) * 1.15}><Balao txt="ME FALA O CÓDIGO!" col={RED} /></Abs>;
+        } else {
+          tonico('worried');
+          P1('🔢', 'ELE LEU O CÓDIGO DO SMS', '#FF4D5A', resp);
+          st.ui = <>{card(<Sms />, resp, 0.85)}<Abs x={720} y={1080} s={pop(f, resp + 6) * 1.1}><Balao txt="É 482 913…" col="#1E3A8A" /></Abs></>;
+        }
       }
       break;
     }
     case 'g6': {
       const casa = after('fat');
       if (!casa) {
-        bg = <Esconderijo t={t} />;
-        on('golpista', {x: 330, expr: 'smug', pose: TYPE, look: 0.4}); st.focus = ['golpista'];
+        bg = <Esconderijo t={t} />; st.fg = <Mesa tela={after('apr') ? 'compra' : 'dados'} />;
+        on('golpista', {x: 250, expr: 'smug', pose: TYPE, look: 0.5, dy: 40}); st.focus = ['golpista'];
         P1('⌨️', 'O GOLPISTA DIGITOU O CÓDIGO…', '#FF4D5A', s0);
-        st.ui = card(<Notebook tela={after('apr') ? 'compra' : 'dados'} />, after('apr') ? c.apr : s0, 0.95);
-        if (after('apr')) { P1('✅', '…E A COMPRA FOI APROVADA', '#FF4D5A', c.apr); set('golpista', {expr: 'happy', pose: CHEER, dy: hop(f, c.apr, 22)}); }
+        if (after('apr')) { P1('✅', '…E A COMPRA FOI APROVADA', '#FF4D5A', c.apr); st.stamp = big('APROVADA!', c.apr + 6, RED, 700);
+          set('golpista', {expr: 'happy', pose: CHEER, dy: 40 + hop(f, c.apr, 22)}); }
       } else {
         on('tonico', {x: 330, expr: 'shock', pose: SHOCK, look: 0.4, dy: Math.abs(Math.sin(t * 9)) * 10}); st.focus = ['tonico'];
         P1('💸', 'R$ 9.800 NA FATURA', '#FF4D5A', c.fat); st.ui = card(<Valor v="R$ 9.800 😱" sub="NA FATURA" col={RED} w={560} />, c.fat, 1.05);
@@ -186,11 +232,10 @@ export const GolpeStory: React.FC<{x: Ctx}> = ({x}) => {
       break;
     }
     case 'g9': {
-      bg = <Esconderijo t={t} />;
-      on('golpista', {x: 330, expr: 'smug', pose: TYPE, look: 0.4}); st.focus = ['golpista'];
+      bg = <Esconderijo t={t} />; st.fg = <Mesa tela={after('dados') ? 'dados' : 'loja'} />;
+      on('golpista', {x: 250, expr: 'smug', pose: TYPE, look: 0.5, dy: 40}); st.focus = ['golpista'];
       P1('1️⃣', 'A LOJA ERA A ISCA', '#FF4D5A', s0);
-      st.ui = card(<Notebook tela={after('dados') ? 'dados' : 'loja'} />, after('dados') ? c.dados : s0, 0.95);
-      if (after('isca')) st.stamp = big('LOJA FALSA!', c.isca, RED, SY);
+      if (after('isca') && !after('dados')) st.stamp = big('LOJA FALSA!', c.isca, RED, 700);
       if (after('dados')) { P1('💳', 'O PREÇO BAIXO ERA PRA ROUBAR OS DADOS', '#FF4D5A', c.dados); set('golpista', {expr: 'happy'}); }
       break;
     }

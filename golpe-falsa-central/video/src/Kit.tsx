@@ -85,7 +85,7 @@ export const useStage = (x: Ctx, specs: Record<string, Spec>, start: Record<stri
   Object.keys(specs).forEach((k) => { const [xx, s] = start[k] ?? [540, 0.6]; C[k] = {show: false, x: xx, y: Y, s: s ?? 0.6, expr: 'neutral', pose: POSES.down, dy: 0, look: 0, walk: null}; });
   const st = {
     f, t, s0, c, id, place, after, C, Y,
-    ui: null as React.ReactNode, tag: null as React.ReactNode, stamp: null as React.ReactNode,
+    ui: null as React.ReactNode, fg: null as React.ReactNode, tag: null as React.ReactNode, stamp: null as React.ReactNode,
     pill: {i: '', t: '', c: '#FFFFFF', a: 0}, focus: [] as string[],
     on: (k: string, o: Partial<Who> = {}) => { C[k] = {...C[k], show: true, ...o}; },
     set: (k: string, o: Partial<Who>) => { C[k] = {...C[k], ...o}; },
@@ -135,6 +135,7 @@ export const Render: React.FC<{x: Ctx; st: Stage; specs: Record<string, Spec>; o
             return <g key={k}><Person P={specs[k]} x={w.x} y={w.y - w.dy} s={w.s} t={t} expr={w.expr} pose={w.pose} look={w.look} walk={w.walk ?? null} holdR={w.hold ?? undefined} talk={k === 'bento' ? talkB : 0} />
               {w.hat && <g transform={`translate(${w.x + w.look * 10} ${w.y - w.dy - w.s * 900}) scale(${w.s * 0.62})`}>{w.hat}</g>}</g>; })}
         </Svg>
+        {st.fg}
       </div>
       {flash > 0 && <div style={{position: 'absolute', inset: 0, background: `rgba(255,248,230,${flash})`}} />}
       {st.ui}
