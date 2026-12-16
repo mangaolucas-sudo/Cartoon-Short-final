@@ -1,4 +1,5 @@
 import React from 'react';
+import {Img, staticFile} from 'remotion';
 import {BENTO} from './Person';
 import {Ctx} from './Scenes';
 import {Tx} from './pixprops';
@@ -6,7 +7,7 @@ import {Valor} from './jprops';
 import {useStage, Render, Escritorio, Abs, Cartao, INK, RED, G, pop, hop, SHOCK, POINT, CHEER} from './Kit';
 
 /* Promo 20 s do guia "Pix e a reforma tributária" — Bento falando para a câmera.
-   Capa, páginas e planilha são mockups desenhados (trocar por prints reais se quiser). */
+   Imagens reais do produto em public/produto (capa, planilha, banner). */
 const SPECS = {bento: BENTO};
 const ORDER = ['bento'];
 export const STORY = new Set(['p1', 'p2', 'p3', 'p4']);
@@ -40,7 +41,7 @@ const Pagina: React.FC<{p: number}> = ({p}) => p === 0 ? (
 /* guia folheando + perfis aparecendo */
 const Guia: React.FC<{p: number; n: number; conta: boolean}> = ({p, n, conta}) => (
   <svg width={680} height={480} viewBox="0 0 680 480" style={{overflow: 'visible'}}>
-    <g transform="translate(20 30) rotate(-3)"><Pagina p={p} /></g>
+    <image href={staticFile('produto/capa.png')} x={10} y={20} width={320} height={423} />
     {PERFIS.map((t, i) => n > i && (
       <g key={t} transform={`translate(360 ${30 + i * 78})`}>
         <rect width={300} height={62} rx={14} fill={YEL} stroke={INK} strokeWidth={6} />
@@ -95,25 +96,29 @@ export const PromoStory: React.FC<{x: Ctx}> = ({x}) => {
     case 'p2': {
       const fl = after('guia') && !after('clt') ? 1 + Math.floor((f - c.guia) / 9) % 3 : 0;
       const n = after('mei') ? 5 : after('app') ? 4 : after('ven') ? 3 : after('aut') ? 2 : after('clt') ? 1 : 0;
-      P1('📘', 'JUNTEI TUDO NUM GUIA', '#FFD84D', s0);
+      P1('📘', 'GUIA PIX SEM MEDO 2027', '#FFD84D', s0);
       if (after('clt')) P1('👥', 'O QUE MUDA PRA CADA UM', '#FFD84D', c.clt);
-      st.ui = card(<Guia p={fl} n={n} conta={after('conta')} />, s0, 0.85);
+      st.ui = after('clt') ? card(<Guia p={fl} n={n} conta={after('conta')} />, c.clt, 0.85)
+        : after('guia') ? <Abs x={540} y={660} s={pop(f, c.guia)}><Img src={staticFile('produto/mockup.png')} style={{width: 560, borderRadius: 28, border: '8px solid #262321'}} /></Abs>
+        : card(<Valor v="PIX SEM MEDO 2027 📘" sub="O GUIA DO BENTO" col={BLUE} w={620} />, s0, 1.0);
       set('bento', {expr: 'happy'});
       break;
     }
     case 'p3': {
       const n = after('soma') ? Math.min(4, 1 + Math.floor((f - c.soma) / 8)) : 0;
-      const luz = after('avisa') ? 1 : n ? 2 : -1;
-      P1('🎁', 'BÔNUS: PLANILHA', '#5DFF8A', s0);
+            P1('🎁', 'BÔNUS: PLANILHA', '#5DFF8A', s0);
       if (after('avisa')) P1('🚦', 'AVISA SE TÁ PERTO DO LIMITE', '#FFD84D', c.avisa);
-      st.ui = card(<Planilha n={n} luz={luz} />, s0, 0.85);
-      if (after('lim')) { st.stamp = big('ATENÇÃO!', c.lim, '#E0A000', 1180); set('bento', {expr: 'surprised', dy: hop(f, c.lim, 18)}); }
+      st.ui = <Abs x={540} y={620} s={pop(f, s0) * (after('avisa') ? 1 + 0.03 * Math.sin(t * 10) : 1)}><Img src={staticFile('produto/planilha.png')} style={{width: 660, borderRadius: 30, border: '8px solid #262321'}} /></Abs>;
+      if (after('lim')) { set('bento', {expr: 'surprised', dy: hop(f, c.lim, 18)}); }
       break;
     }
     case 'p4': {
       set('bento', {expr: 'happy', pose: {L: [8, 0], R: [95, -95]}});
       P1('👆', 'LINK NA BIO', '#FFD84D', s0);
-      st.ui = <Abs x={540} y={640} s={pop(f, s0) * 1.15 * (1 + 0.06 * Math.sin(t * 8))}><Valor v="LINK NA BIO 👆" sub="GUIA + PLANILHA" w={600} /></Abs>;
+      st.ui = <>
+        <Abs x={540} y={500} s={pop(f, s0)}><Img src={staticFile('produto/banner.png')} style={{width: 960, borderRadius: 24, border: '7px solid #262321'}} /></Abs>
+        <Abs x={540} y={790} s={pop(f, s0 + 4) * 0.95 * (1 + 0.06 * Math.sin(t * 8))}><Valor v="LINK NA BIO 👆" sub="E-BOOK + PLANILHA BÔNUS" w={600} /></Abs>
+      </>;
       if (after('medo')) { P1('💚', 'RECEBE SEM MEDO!', '#5DFF8A', c.medo); set('bento', {pose: CHEER, dy: hop(f, c.medo, 24)}); }
       break;
     }

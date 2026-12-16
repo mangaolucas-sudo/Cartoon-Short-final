@@ -1,11 +1,11 @@
 Detected differing memory amounts:
-Memory reported by CGroup: 8796093019898.09 MB
-Memory reported by /proc/meminfo MemAvailable: 14970.77 MB
+Memory reported by CGroup: 8796093019723.14 MB
+Memory reported by /proc/meminfo MemAvailable: 14971.31 MB
 You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
 Using the lower amount of memory for calculation.
 Detected differing memory amounts:
-Memory reported by CGroup: 8796093019829.97 MB
-Memory reported by /proc/meminfo MemAvailable: 14900.71 MB
+Memory reported by CGroup: 8796093019654.69 MB
+Memory reported by /proc/meminfo MemAvailable: 14919.32 MB
 You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
 Using the lower amount of memory for calculation.
 tiktok 0%
