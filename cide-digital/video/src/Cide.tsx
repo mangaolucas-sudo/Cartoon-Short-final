@@ -74,6 +74,29 @@ const Etiqueta: React.FC = () => (
   </svg>
 );
 
+/* exemplos de plataformas (só nomes, sem logos) */
+const GRUPOS: [string, string, string[]][] = [
+  ['🛒 MARKETPLACES', '#FFD84D', ['MERCADO LIVRE', 'SHOPEE', 'AMAZON']],
+  ['📢 ANÚNCIOS', '#6FB8FF', ['GOOGLE', 'INSTAGRAM', 'TIKTOK']],
+  ['📱 APPS E SERVIÇOS', '#5DFF8A', ['UBER', 'IFOOD', 'LOJAS DE APPS']],
+];
+const Plataformas: React.FC<{n: number}> = ({n}) => (
+  <svg width={660} height={560} viewBox="0 0 660 560" style={{overflow: 'visible'}}>
+    <rect x={6} y={6} width={648} height={548} rx={30} fill="#FFFDF5" stroke={INK} strokeWidth={10} />
+    <path d="M6 34 a28 28 0 0 1 28 -28 h592 a28 28 0 0 1 28 28 v58 H6 Z" fill={BLUE} stroke={INK} strokeWidth={10} />
+    <Tx x={330} y={66} s={34} fill="#fff" max={600}>EXEMPLOS QUE PODEM ENTRAR</Tx>
+    {GRUPOS.map(([g, col, itens], i) => n > i && (
+      <g key={g} transform={`translate(0 ${130 + i * 132})`}>
+        <Tx x={40} y={10} s={26} anchor="start" fill="#7A6A5A">{g}</Tx>
+        {itens.map((it, j) => <g key={it} transform={`translate(${40 + j * 196} 26)`}>
+          <rect width={184} height={64} rx={14} fill={col} stroke={INK} strokeWidth={6} />
+          <Tx x={92} y={42} s={26} fill={INK} max={168}>{it}</Tx></g>)}
+      </g>
+    ))}
+    <Tx x={330} y={536} s={22} fill="#7A6A5A" max={600}>* LISTA OFICIAL SERÁ PUBLICADA PELA RECEITA FEDERAL</Tx>
+  </svg>
+);
+
 /* enquete A/B do final */
 const AB: React.FC<{n: number}> = ({n}) => (
   <svg width={640} height={400} viewBox="0 0 640 400" style={{overflow: 'visible'}}>
@@ -141,7 +164,8 @@ export const CideStory: React.FC<{x: Ctx}> = ({x}) => {
       P1('🏢', 'SÓ PAGA EMPRESA GIGANTE', '#FFD84D', s0);
       st.ui = after('peq') ? card(<Cartao title="✅ PEQUENO VENDEDOR" big="NÃO PAGA" sub="E VOCÊ NÃO PAGA DIRETO" col={G} />, c.peq, 0.9)
         : after('br') ? card(<Cartao title="🇧🇷 E AINDA" big="+ R$ 100 MI" sub="POR ANO AQUI NO BRASIL" col={BLUE} />, c.br, 0.9)
-        : card(<Cartao title="🌎 FATURA NO MUNDO" big="+ 750 MI DE EUROS" sub="POR ANO" col={BLUE} />, after('eur') ? c.eur : s0, 0.9);
+        : after('eur') ? card(<Cartao title="🌎 FATURA NO MUNDO" big="+ 750 MI DE EUROS" sub="POR ANO" col={BLUE} />, c.eur, 0.9)
+        : card(<Plataformas n={3} />, s0, 0.82, 540, 660);
       if (after('peq')) { P1('✅', 'PEQUENO VENDEDOR NÃO PAGA', '#5DFF8A', c.peq); set('claudia', {expr: 'happy', dy: hop(f, c.peq, 18)}); }
       break;
     }
@@ -153,11 +177,12 @@ export const CideStory: React.FC<{x: Ctx}> = ({x}) => {
         st.ui = card(<Cartao title="🔍 5% EM TUDO?" big="METADE VERDADE" sub={after('ment') ? 'METADE MENTIRA' : ' '} col={G} />, s0, 0.9);
         if (after('ment')) { P1('❌', '…METADE MENTIRA', '#FF4D5A', c.ment); set('claudia', {expr: 'surprised', dy: hop(f, c.ment, 16)}); } }
       if (id === 'c4') { P1('✅', 'A VERDADE', '#5DFF8A', s0);
-        st.ui = after('gig') ? card(<Caixa n={after('mkt') ? 3 : 0} t={t} />, c.gig, 0.95)
+        st.ui = after('mkt') ? card(<Plataformas n={Math.min(3, 1 + Math.floor((f - c.mkt) / 18))} />, c.mkt, 0.82, 540, 660)
+          : after('gig') ? card(<Caixa n={0} t={t} />, c.gig, 0.95)
           : card(<Cartao title="🏛️ O CONGRESSO APROVOU" big="CIDE-DIGITAL" sub="TAXA DE 5%" col={BLUE} />, after('cong') ? c.cong : s0, 0.9);
         if (after('cong')) P1('🏛️', 'O CONGRESSO APROVOU A CIDE-DIGITAL', '#FFD84D', c.cong);
         if (after('gig')) P1('🏢', '5% NAS PLATAFORMAS GIGANTES', '#FFD84D', c.gig);
-        if (after('mkt')) P1('🏷️', 'MARKETPLACE, APPS E ANÚNCIOS', '#FFD84D', c.mkt); }
+        if (after('mkt')) P1('🏷️', 'EXEMPLOS: MERCADO LIVRE, SHOPEE, AMAZON…', '#FFD84D', c.mkt); }
       if (id === 'c5') { P1('❌', 'A MENTIRA', '#FF4D5A', s0);
         st.ui = after('plat') ? card(<Cartao title="🏢 QUEM PAGA" big="A PLATAFORMA" sub={after('ganha') ? 'SÓ SOBRE O QUE ELA GANHA' : ' '} col={G} />, c.plat, 0.9)
           : card(<Cartao title="🛒 NO SEU CARRINHO" big="NÃO É 5%" x />, s0, 0.9);

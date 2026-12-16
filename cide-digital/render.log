@@ -1,11 +1,11 @@
 Detected differing memory amounts:
-Memory reported by CGroup: 8796093019990.07 MB
-Memory reported by /proc/meminfo MemAvailable: 14966.67 MB
+Memory reported by CGroup: 8796093019731.87 MB
+Memory reported by /proc/meminfo MemAvailable: 15136.57 MB
 You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
 Using the lower amount of memory for calculation.
 Detected differing memory amounts:
-Memory reported by CGroup: 8796093019921.72 MB
-Memory reported by /proc/meminfo MemAvailable: 14919.16 MB
+Memory reported by CGroup: 8796093019664.05 MB
+Memory reported by /proc/meminfo MemAvailable: 15121.06 MB
 You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
 Using the lower amount of memory for calculation.
 tiktok 0%
@@ -19,25 +19,4 @@ tiktok 70%
 tiktok 80%
 tiktok 90%
 tiktok 100%
-Detected differing memory amounts:
-Memory reported by CGroup: 8796093020230.47 MB
-Memory reported by /proc/meminfo MemAvailable: 15221.19 MB
-You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
-Using the lower amount of memory for calculation.
-Detected differing memory amounts:
-Memory reported by CGroup: 8796093020162.92 MB
-Memory reported by /proc/meminfo MemAvailable: 15200.96 MB
-You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
-Using the lower amount of memory for calculation.
-youtube 0%
-youtube 10%
-youtube 20%
-youtube 30%
-youtube 40%
-youtube 50%
-youtube 60%
-youtube 70%
-youtube 80%
-youtube 90%
-youtube 100%
 done
