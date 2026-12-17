@@ -29,6 +29,8 @@ Dinheiro que só muda de lugar, volta pra você ou vem da família não é renda
 
 E você? Já recebeu essa mensagem? Comenta A, já recebi, ou B, nunca vi.
 
+E se quiser o guia completo do Pix sem medo em 2027, o link tá na bio.
+
 A Dona Cida recebeu no WhatsApp...
 
 ## Cenas
@@ -44,7 +46,8 @@ A Dona Cida recebeu no WhatsApp...
 9. Geladeira velha: "VENDEU POR MENOS = SEM LUCRO" (re-hook).
 10. Virada "ATENÇÃO": "PIX DE TRABALHO OU VENDA COM LUCRO = RENDA · DECLARA".
 11. Resumo: 3 setas "MUDA DE LUGAR · VOLTA PRA VOCÊ · VEM DA FAMÍLIA = NÃO É RENDA" + "TAXA POR MENSAGEM = GOLPE".
-12. Enquete A/B -> loop.
+12. Enquete A/B.
+13. Bento apontando pra cima + mockup do guia "PIX SEM MEDO 2027" (imagem real do produto) + selo "LINK NA BIO 👆" -> loop.
 
 ## Base (conferida em 17/12/2026)
 
@@ -66,4 +69,4 @@ Título: taxa do pix em 2027? cuidado com essa mensagem
 Capa A: "TAXA DO PIX 2027?" (celular com mensagem falsa + Dona Cida assustada)
 Capa B: "É GOLPE!" (Bento + carimbo)
 Hashtags: #pix #golpe #receitafederal #impostoderenda
-Comentário fixado: já recebeu essa mensagem? 🅰️ já recebi 🅱️ nunca vi 👇
+Comentário fixado: já recebeu essa mensagem? 🅰️ já recebi 🅱️ nunca vi 👇 · guia pix sem medo 2027 no link da bio 📲
