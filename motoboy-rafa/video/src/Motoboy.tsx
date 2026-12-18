@@ -36,7 +36,7 @@ const gesto = (f: number, list: Gest[]) => {
 /* faixa fina do guia, acima da legenda */
 const FaixaGuia: React.FC = () => (
   <div style={{position: 'absolute', left: 0, right: 0, top: 1335, display: 'flex', justifyContent: 'center'}}>
-    <div style={{background: '#209869', color: '#fff', font: '900 46px Inter', padding: '8px 30px', borderRadius: 14, border: '6px solid #262321'}}>GUIA PIX 2027 NA BIO 👆</div>
+    <div style={{background: '#209869', color: '#fff', font: '900 46px Inter', padding: '8px 30px', borderRadius: 14, border: '6px solid #262321'}}>📘 GUIA PIX 2027: LINK NA BIO 👆</div>
   </div>
 );
 

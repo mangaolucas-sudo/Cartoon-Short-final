@@ -41,3 +41,7 @@ história fictícia baseada em situação real. conteúdo informativo.
 
 ## Observações
 - Regra dos 25%: LC 214/2025, art. 26, §10 (transporte de passageiros e entrega de bens). Teto de perto de R$ 220 mil e dispensa de CNPJ/nota até o fim de 2028 vêm de sites especializados; não conferi o texto compilado no Planalto.
+
+## Versões do TikTok
+- **A** `saida/motoboy_tiktok.mp4` (1:35): áudio original.
+- **B** `saida/motoboy_tiktok_B.mp4` (1:27): áudio 1,10x (`narracao_tiktok_B.mp3`), com a faixa "📘 GUIA PIX 2027: LINK NA BIO 👆" nas cenas finais.
