@@ -60,6 +60,7 @@ export const Legenda: React.FC<{t: number; words: Wd[]; groups: number[][]; keys
 
 /* texto do topo em pílula (como o HUD do kit) */
 export const Pilula: React.FC<{icon: string; txt: string; col: string; age: number}> = ({icon, txt, col, age}) => {
+  if (!txt) return null;
   const k = Math.min(1, Math.max(0, age) / 6); const sc = 0.4 + 0.6 * ease(k);
   return (
     <div style={{position: 'absolute', left: 0, right: 0, top: 320, display: 'flex', justifyContent: 'center', transform: `translateY(-50%) scale(${sc})`}}>
@@ -70,7 +71,7 @@ export const Pilula: React.FC<{icon: string; txt: string; col: string; age: numb
 };
 
 export const SeloFiccao: React.FC = () => (
-  <div style={{position: 'absolute', left: 0, right: 150, top: 1600, display: 'flex', justifyContent: 'center'}}>
-    <div style={{background: 'rgba(20,8,2,0.6)', color: '#FFE2B0', font: '900 22px Inter', padding: '6px 14px', borderRadius: 12}}>História fictícia baseada em situação real</div>
+  <div style={{position: 'absolute', left: 0, right: 0, top: 1600, display: 'flex', justifyContent: 'center'}}>
+    <div style={{background: 'rgba(20,8,2,0.88)', color: '#FFF3D6', font: '900 34px Inter', padding: '10px 22px', borderRadius: 14}}>História fictícia baseada em situação real</div>
   </div>
 );

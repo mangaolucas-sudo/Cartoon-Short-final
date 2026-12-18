@@ -71,7 +71,7 @@ export const POINT: Pose = {L: [8, 0], R: [150, 15]};
 export const POINTL: Pose = {L: [150, 15], R: [8, 0]};
 export const CHEER: Pose = {L: [165, 20], R: [165, 20]};
 export const WAVE = (t: number): Pose => ({L: [8, 0], R: [165 + Math.sin(t * 9) * 16, -25 + Math.sin(t * 9) * 10]});
-export type Who = {show: boolean; x: number; y: number; s: number; expr: any; pose: Pose; hold?: React.ReactNode; walk?: number | null; dy: number; look: number; hat?: React.ReactNode};
+export type Who = {show: boolean; x: number; y: number; s: number; expr: any; pose: Pose; hold?: React.ReactNode; walk?: number | null; dy: number; look: number; hat?: React.ReactNode; finger?: 'up' | 'down' | null};
 
 /* motor da cena */
 export const useStage = (x: Ctx, specs: Record<string, Spec>, start: Record<string, [number, number?]>) => {
@@ -132,7 +132,7 @@ export const Render: React.FC<{x: Ctx; st: Stage; specs: Record<string, Spec>; o
         {bg}
         <Svg>
           {order.filter((k) => st.C[k].show).map((k) => { const w = st.C[k];
-            return <g key={k}><Person P={specs[k]} x={w.x} y={w.y - w.dy} s={w.s} t={t} expr={w.expr} pose={w.pose} look={w.look} walk={w.walk ?? null} holdR={w.hold ?? undefined} talk={k === 'bento' ? talkB : 0} />
+            return <g key={k}><Person P={specs[k]} x={w.x} y={w.y - w.dy} s={w.s} t={t} expr={w.expr} pose={w.pose} look={w.look} walk={w.walk ?? null} holdR={w.hold ?? undefined} finger={w.finger ?? null} talk={k === 'bento' ? talkB : 0} />
               {w.hat && <g transform={`translate(${w.x + w.look * 10} ${w.y - w.dy - w.s * 900}) scale(${w.s * 0.62})`}>{w.hat}</g>}</g>; })}
         </Svg>
         {st.fg}

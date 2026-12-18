@@ -57,3 +57,14 @@ Legenda palavra por palavra, até 3 palavras, bold branco com contorno preto e p
 
 ## Entrega de toda produção
 - Junto com os vídeos, sempre colar **na própria resposta** (prontos para copiar): título, descrição e comentário fixado do **TikTok** e do **YouTube**. Também ficam no `PUBLICACAO.md` do episódio.
+
+## Regras de tela (revisão do episódio do motoboy, dez/2026)
+1. **Resposta principal até os 30 s.** O medo pode durar, mas o número que resolve aparece cedo; o resto aprofunda e traz as pegadinhas.
+2. **No máximo dois textos simultâneos além da legenda.** Barra superior só nas viradas (gancho, "metade verdade, metade mentira", resultado, CTA). Nas cenas de conta, só o card com o número. O card nunca repete a frase da legenda: mostra número, palavra-chave ou ícone.
+3. **Nenhum card ou placa sobre rosto.** Carimbos ("MENTIRA!", "TÁ FORA!") com no máximo 40% da largura, no terço superior, no lugar da barra de título.
+4. **Nenhuma pose do Bento por mais de 6 s.** Gestos ligados à fala: palma aberta no "calma", apontar para o card na conta, duas mãos separando no "metade verdade, metade mentira", contagem nos dedos nas pegadinhas.
+5. **O veículo/objeto da profissão tem que ser reconhecível no frame 0** sem ler o texto, e igual em todas as cenas.
+6. **Cores:** verde = alívio/fora do imposto; vermelho = medo/alerta; amarelo = limite/atenção. Nunca inverter (ex.: valor abaixo do limite na balança é verde).
+7. **Card de produto/guia nunca durante o CTA de compartilhamento.** No máximo uma faixa fina com texto grande ("GUIA PIX 2027 NA BIO"), sem miniatura de capa.
+8. **Aviso "História fictícia baseada em situação real"** com fonte mínima de 28 px (em 1080 de largura), contraste alto, pelo menos 2 s na tela.
+9. **Exportação:** sempre 1080x1920, 30 fps, H.264 + AAC, voz em -14 LUFS. Valores aproximados: "perto de R$ X", nunca "até ~R$ X".

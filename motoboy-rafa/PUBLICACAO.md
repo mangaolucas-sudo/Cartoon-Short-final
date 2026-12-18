@@ -40,4 +40,4 @@ história fictícia baseada em situação real. conteúdo informativo.
 **Comentário fixado:** o mesmo do TikTok.
 
 ## Observações
-- Regra dos 25%: LC 214/2025, art. 26, §10 (transporte de passageiros e entrega de bens). Teto de ~R$ 220 mil e dispensa de CNPJ/nota até o fim de 2028 vêm de sites especializados; não conferi o texto compilado no Planalto.
+- Regra dos 25%: LC 214/2025, art. 26, §10 (transporte de passageiros e entrega de bens). Teto de perto de R$ 220 mil e dispensa de CNPJ/nota até o fim de 2028 vêm de sites especializados; não conferi o texto compilado no Planalto.

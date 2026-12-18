@@ -197,7 +197,7 @@ export const Video: React.FC<{data: Data; mix?: boolean}> = ({data, mix = true})
               Todo dia uma história real de dinheiro → <span style={{color: '#FFE11A'}}>Inscreva-se</span></div></div>)}
         {novaLegenda}
         {golpeStamp}
-        {f >= data.frames - 60 && <SeloFiccao />}
+        {f >= data.frames - 75 && <SeloFiccao />}
       </AbsoluteFill>
     );
   }

@@ -40,7 +40,7 @@ export const Capa: React.FC<{v: 'A' | 'B'}> = ({v}) => {
           <Person P={RAFA} x={310} y={1490} s={0.72} t={0.3} expr="happy" pose={{L: [110, -40], R: [110, -40]}} look={0.4} />
           <Person P={BENTO} x={820} y={1490} s={0.72} t={0.3} expr="smile" pose={{L: [8, 0], R: [150, 15]}} finger="up" look={-0.3} />
         </svg>
-        <Tag txt="ATÉ ~R$ 220 MIL/ANO" bg="#2E9A55" />
+        <Tag txt="PERTO DE R$ 220 MIL/ANO" bg="#2E9A55" />
       </>}
     </AbsoluteFill>
   );

@@ -66,7 +66,7 @@ export const LawCard: React.FC<{w?: number; title: string; sub: string; color?: 
   </svg>
 );
 
-export const Scale: React.FC<{w?: number; tilt: number; left: string; right: string; win?: number}> = ({w = 560, tilt, left, right, win = 0}) => {
+export const Scale: React.FC<{w?: number; tilt: number; left: string; right: string; win?: number; rcol?: string}> = ({w = 560, tilt, left, right, win = 0, rcol = '#FF4A3D'}) => {
   const a = tilt * 14;
   const dy = Math.sin((a * Math.PI) / 180) * 180;
   return (
@@ -83,7 +83,7 @@ export const Scale: React.FC<{w?: number; tilt: number; left: string; right: str
             <path d={`M${x} ${y} L${x - 80} ${y + 120} M${x} ${y} L${x + 80} ${y + 120}`} fill="none" strokeWidth={5} />
             <path d={`M${x - 100} ${y + 120} Q${x} ${y + 190} ${x + 100} ${y + 120} Z`} fill={winner ? '#7CF29A' : '#E8B94A'} />
             <rect x={x - 90} y={y + 60} width={180} height={64} rx={12} fill={sd === -1 ? '#FFE07A' : '#13233A'} strokeWidth={6} />
-            <T x={x} y={y + 106} s={42} fill={sd === -1 ? INK : '#FF4A3D'} max={166}>{lab as string}</T>
+            <T x={x} y={y + 106} s={42} fill={sd === -1 ? INK : rcol} max={166}>{lab as string}</T>
           </g>;
         })}
       </g>
