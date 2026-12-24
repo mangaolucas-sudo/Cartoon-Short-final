@@ -31,7 +31,26 @@ export const makeGroups = (WORDS: Wd[]) => {
       else { g[i] = [...g[i], g[i + 1][0]]; g[i + 1] = g[i + 1].slice(1); }
     } else if (i > 0 && !endsSentence(g[i - 1]) && g[i - 1].length < 3) { g[i - 1] = [...g[i - 1], ...g[i]]; g.splice(i, 1); i--; }
   }
-  return g;
+  // área segura: 90% da largura (972 px) menos folga para o "pop" da animação (escala até ~1,05)
+  const out: number[][] = [];
+  const fits = (gr: number[]) => capSize(gr.map((i) => WORDS[i].w)) >= CAP_MIN;
+  const push = (gr: number[]) => {
+    if (gr.length < 2 || fits(gr)) { out.push(gr); return; }
+    let best = 1, bw = 1e9;
+    for (let k = 1; k < gr.length; k++) { const a = capSize(gr.slice(0, k).map((i) => WORDS[i].w)), b = capSize(gr.slice(k).map((i) => WORDS[i].w)); const m = -Math.min(a, b); if (m < bw) { bw = m; best = k; } }
+    push(gr.slice(0, best)); push(gr.slice(best));
+  };
+  g.forEach(push);
+  return out;
+};
+
+export const SAFE_W = 972 / 1.06;
+export const CAP_MAX = 92, CAP_MIN = 72;
+const clean = (w: string) => w.replace(/[.,;:]+$/, '').toUpperCase();
+/** tamanho da legenda: largura = texto + margens (13 px de cada lado por palavra) + contorno, tudo dentro da área segura */
+export const capSize = (ws: string[]) => {
+  const txt = ws.map(clean).join(' ');
+  return Math.min(CAP_MAX, (SAFE_W - 26 * ws.length) / (emW(txt) + 0.25));
 };
 
 export const Legenda: React.FC<{t: number; words: Wd[]; groups: number[][]; keys?: Record<string, string>; y?: number}> =
@@ -43,9 +62,9 @@ export const Legenda: React.FC<{t: number; words: Wd[]; groups: number[][]; keys
     if (gi === groups.length - 1 && t > last.e + 0.6) return null;
     const k = words[g[0]].s < 0.1 ? 1 : Math.min(1, (t - words[g[0]].s) * FPS / 5); const sc = 0.55 + 0.45 * ease(k);
     const txt = g.map((i) => words[i].w.replace(/[.,;:]+$/, '').toUpperCase()).join(' ');
-    const size = Math.min(92, 940 / (emW(txt) + g.length * 0.28));
+    const size = capSize(g.map((i) => words[i].w));
     return (
-      <div style={{position: 'absolute', left: 30, right: 30, top: y, transform: `translateY(-50%) scale(${sc})`, textAlign: 'center', whiteSpace: 'nowrap',
+      <div style={{position: 'absolute', left: 0, right: 0, top: y, transform: `translateY(-50%) scale(${sc})`, textAlign: 'center', whiteSpace: 'nowrap',
         font: `900 ${size}px/1.1 InterD`, WebkitTextStroke: `${size * 0.21}px #100818`, paintOrder: 'stroke fill'}}>
         {g.map((i) => {
           const w = words[i]; const n = w.w.toLowerCase().replace(/[^a-zà-ú0-9]/g, '');
@@ -65,7 +84,7 @@ export const Pilula: React.FC<{icon: string; txt: string; col: string; age: numb
   return (
     <div style={{position: 'absolute', left: 0, right: 0, top: 320, display: 'flex', justifyContent: 'center', transform: `translateY(-50%) scale(${sc})`}}>
       <div style={{display: 'flex', alignItems: 'center', gap: 16, background: 'rgba(20,10,30,0.84)', border: `6px solid ${col}`, borderRadius: 60,
-        padding: '14px 36px', font: `900 ${Math.min(70, 800 / emW(txt))}px InterD`, color: col, whiteSpace: 'nowrap'}}><span>{icon}</span>{txt}</div>
+        padding: '14px 36px', font: `900 ${Math.min(70, 690 / (emW(txt) + 1.3))}px InterD`, color: col, whiteSpace: 'nowrap'}}><span>{icon}</span>{txt}</div>
     </div>
   );
 };

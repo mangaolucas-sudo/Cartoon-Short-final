@@ -3,6 +3,9 @@
 export const em = (txt: string) => {
   let w = 0;
   for (const ch of String(txt)) {
+    const cp = ch.codePointAt(0) || 0;
+    if (cp === 0xFE0F || cp === 0x200D) continue;
+    if (cp > 0x2000 && !'–—·×÷'.includes(ch)) { w += 1.3; continue; }
     if ('.,:;!|'.includes(ch)) w += 0.32;
     else if (ch === ' ') w += 0.28;
     else if ('0123456789$'.includes(ch)) w += 0.68;

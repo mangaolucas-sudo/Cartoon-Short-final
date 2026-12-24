@@ -38,7 +38,7 @@ export const Capa: React.FC<{v: 'A' | 'B'}> = ({v}) => {
         </svg>
         <Tag txt="VÉSPERA DE NATAL 🎄" bg="#2E7D4F" />
       </> : <>
-        <div style={{position: 'absolute', left: 30, right: 30, top: 520, ...txt(96)}}>24/12: <span style={{color: '#FF5A4E'}}>DIA NORMAL</span><br /><span style={{color: '#5DFF8A', fontSize: 104}}>25/12: FOLGA</span><br /><span style={{color: '#5DFF8A', fontSize: 104}}>OU DOBRO</span></div>
+        <div style={{position: 'absolute', left: 30, right: 30, top: 520, ...txt(84)}}>24/12: <span style={{color: '#FF5A4E'}}>DIA NORMAL</span><br /><span style={{color: '#5DFF8A', fontSize: 96}}>25/12: FOLGA</span><br /><span style={{color: '#5DFF8A', fontSize: 96}}>OU DOBRO</span></div>
         <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
           <Person P={CARLA} x={280} y={1490} s={0.74} t={0.3} expr="worried" look={0.4} />
           <Person P={BENTO} x={820} y={1490} s={0.72} t={0.3} expr="smile" pose={{L: [8, 0], R: [150, 15]}} finger="up" look={-0.3} />
